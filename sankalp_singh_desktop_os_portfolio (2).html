@@ -1,0 +1,3269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sankalp Singh — Video Editor, Motion & Visual Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      /* Authentic macOS System Font Stacks */
+      --mac-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --mac-mono: ui-monospace, "SF Mono", Menlo, Monaco, "Cascadia Mono", monospace;
+
+      /* Light Frosted Glass & Authentic macOS Window Tokens */
+      --glass-bg: rgba(246, 246, 248, 0.88);
+      --glass-header: #EDEDEF;
+      --glass-card: rgba(255, 255, 255, 0.78);
+      --glass-subbar: rgba(240, 240, 243, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-outer-stroke: rgba(0, 0, 0, 0.16);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.32), 0 4px 16px rgba(0, 0, 0, 0.14);
+      --text-primary: #141518;
+      --text-secondary: #525660;
+      --accent-orange: #E85D2A;
+      --accent-blue: #2563EB;
+      --pill-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    body.glass-dark {
+      /* Smoked Dark Frosted Glass Tokens */
+      --glass-bg: rgba(28, 28, 32, 0.84);
+      --glass-header: rgba(38, 39, 44, 0.92);
+      --glass-card: rgba(40, 41, 47, 0.75);
+      --glass-subbar: rgba(24, 25, 29, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-outer-stroke: rgba(0, 0, 0, 0.55);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --glass-shadow: 0 28px 70px rgba(0, 0, 0, 0.52), 0 6px 20px rgba(0, 0, 0, 0.35);
+      --text-primary: #F4F5F7;
+      --text-secondary: #A1A7B4;
+      --pill-bg: rgba(48, 50, 58, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--mac-sans);
+      color: var(--text-primary);
+      background-color: #EFEFEF;
+      overflow-x: hidden;
+      user-select: none;
+      transition: color 0.25s ease;
+    }
+
+    button, input, textarea, select, .font-sans {
+      font-family: var(--mac-sans) !important;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+      }
+    }
+
+    .font-mono-code, code, pre {
+      font-family: var(--mac-mono) !important;
+    }
+
+    /* =========================================================
+       FULL-BLEED BLURRED EDITORIAL STUDIO PORTRAIT WALLPAPER
+    ========================================================== */
+    .wallpaper-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #F2F1EF;
+      pointer-events: none;
+    }
+
+    .wallpaper-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      filter: blur(22px) saturate(1.06) contrast(1.02);
+      transform: scale(1.07);
+      transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    .wallpaper-layer.mode-studio {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(168, 124, 98, 0.52) 0%, rgba(120, 88, 72, 0.25) 36%, transparent 66%),
+        radial-gradient(circle at 48% 12%, rgba(208, 206, 224, 0.72) 0%, transparent 45%),
+        linear-gradient(180deg, #F6F6F5 0%, #EAE9E6 100%);
+    }
+
+    .wallpaper-layer.mode-mist {
+      background:
+        radial-gradient(at 18% 22%, rgba(255, 250, 244, 0.95) 0px, transparent 52%),
+        radial-gradient(at 80% 24%, rgba(147, 197, 253, 0.52) 0px, transparent 48%),
+        radial-gradient(at 72% 78%, rgba(251, 146, 60, 0.35) 0px, transparent 52%),
+        linear-gradient(135deg, #ECEFF4 0%, #D5DDE8 100%);
+    }
+
+    /* Analog Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.04;
+      transition: opacity 0.25s ease;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    body.grain-heavy .grain-overlay { opacity: 0.11; }
+    body.grain-off .grain-overlay { opacity: 0; }
+
+    /* =========================================================
+       MACOS FROSTED GLASS & CHROME SURFACE CLASSES
+    ========================================================== */
+    .glass-surface {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-outer-stroke);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+    }
+
+    .glass-bar {
+      background: rgba(248, 248, 250, 0.68);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    body.glass-dark .glass-bar {
+      background: rgba(26, 27, 32, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06), var(--glass-specular);
+    }
+
+    /* Authentic Light-Gray macOS Window Chrome */
+    .os-window {
+      position: absolute;
+      background: var(--glass-bg);
+      backdrop-filter: blur(30px) saturate(185%);
+      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      outline: 1px solid rgba(0, 0, 0, 0.18);
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32), 0 6px 18px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform-origin: center center;
+      animation: macWinPopOpen 0.17s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.15s ease, width 0.2s ease, height 0.2s ease, top 0.2s ease, left 0.2s ease;
+      user-select: text;
+    }
+
+    @keyframes macWinPopOpen {
+      0% {
+        opacity: 0;
+        transform: scale(0.91) translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .os-window.closing {
+      animation: macWinPopClose 0.14s cubic-bezier(0.4, 0, 1, 1) forwards !important;
+      pointer-events: none;
+    }
+
+    @keyframes macWinPopClose {
+      0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0.9) translateY(6px);
+      }
+    }
+
+    .os-window.dragging {
+      transition: none !important;
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.38);
+    }
+
+    .os-window.minimized {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.85) translateY(80px);
+    }
+
+    .os-window.maximized {
+      top: 38px !important;
+      left: 16px !important;
+      width: calc(100vw - 32px) !important;
+      height: calc(100vh - 112px) !important;
+    }
+
+    /* Window Titlebar */
+    .window-titlebar {
+      height: 30px;
+      background: var(--glass-header);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 10px;
+      cursor: grab;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .window-titlebar:active {
+      cursor: grabbing;
+    }
+
+    /* Traffic Lights */
+    .traffic-btn {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      border: 0.5px solid rgba(0, 0, 0, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .traffic-btn:hover {
+      filter: brightness(0.92);
+      transform: scale(1.1);
+    }
+
+    .traffic-close { background: #FF5F56; }
+    .traffic-min { background: #FFBD2E; }
+    .traffic-max { background: #27C93F; }
+
+    /* =========================================================
+       SCATTERED ARTWORK DESKTOP ICONS
+    ========================================================== */
+    .desktop-icon {
+      position: absolute;
+      width: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      cursor: pointer;
+      z-index: 15;
+      transition: transform 0.15s ease;
+    }
+
+    .desktop-icon:hover .art-thumb {
+      transform: scale(1.04);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .desktop-icon.dragging-icon {
+      transition: none !important;
+      z-index: 50;
+      cursor: grabbing;
+    }
+
+    .art-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, outline 0.12s ease;
+      background-color: #18181B;
+    }
+
+    .desktop-icon.selected .art-thumb {
+      outline: 2px solid #2563EB;
+      outline-offset: 2px;
+    }
+
+    .icon-label {
+      font-family: var(--mac-sans);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #FFFFFF;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.72), 0 0 8px rgba(0, 0, 0, 0.45);
+      padding: 2px 5px;
+      border-radius: 3px;
+      max-width: 104px;
+      word-break: break-word;
+    }
+
+    .desktop-icon.selected .icon-label {
+      background-color: #2563EB;
+      text-shadow: none;
+    }
+
+    /* Admin Mode Icon Outline & Badge */
+    body.admin-active .desktop-icon .art-thumb {
+      outline: 1.5px dashed rgba(232, 93, 42, 0.85);
+      outline-offset: 3px;
+    }
+
+    .admin-edit-pill {
+      display: none;
+    }
+
+    body.admin-active .admin-edit-pill {
+      display: flex;
+    }
+
+    /* Custom Scrollbars inside windows */
+    .window-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .window-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .window-scroll::-webkit-scrollbar-thumb {
+      background: rgba(120, 125, 135, 0.35);
+      border-radius: 999px;
+    }
+
+    /* =========================================================
+       AUTHENTIC DARK SMOKY MACOS DOCK
+    ========================================================== */
+    .os-dock {
+      background: rgba(38, 38, 42, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 6px 10px;
+    }
+
+    .dock-squircle {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dock-item:hover .dock-squircle {
+      transform: translateY(-6px) scale(1.14);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 28px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: 0 2px;
+      align-self: center;
+    }
+
+    @keyframes scanline {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+
+    .reel-scanline {
+      animation: scanline 3.5s linear infinite;
+    }
+
+    /* Mobile Modal Sheet */
+    @media (max-width: 767px) {
+      .mobile-sheet-enter {
+        animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes slideUp {
+        from { transform: translateY(24px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+    }
+
+    /* =========================================================
+       PIXELATED DESKTOP CAT & BOTTOM-LEFT FEED SWITCH
+    ========================================================== */
+    .pixel-cat-companion {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      z-index: 20;
+      pointer-events: auto;
+      cursor: pointer;
+      image-rendering: pixelated;
+      transition: filter 0.15s ease;
+    }
+
+    .pixel-cat-sprite {
+      width: 100%;
+      height: 100%;
+      transform-origin: center bottom;
+      transition: transform 0.12s ease;
+    }
+
+    @keyframes pixelWalkBob {
+      0%, 100% { transform: translateY(0px) scaleX(var(--cat-dir, 1)); }
+      50% { transform: translateY(-2.5px) scaleX(var(--cat-dir, 1)); }
+    }
+
+    @keyframes pixelRunBob {
+      0%, 100% { transform: translateY(0px) rotate(-4deg) scaleX(var(--cat-dir, 1)); }
+      50% { transform: translateY(-4px) rotate(4deg) scaleX(var(--cat-dir, 1)); }
+    }
+
+    .cat-walking .pixel-cat-sprite {
+      animation: pixelWalkBob 0.36s steps(2, end) infinite;
+    }
+
+    .cat-running .pixel-cat-sprite {
+      animation: pixelRunBob 0.18s steps(2, end) infinite;
+    }
+
+    .cat-idle .pixel-cat-sprite {
+      transform: scaleX(var(--cat-dir, 1));
+    }
+
+    .cat-emote {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--mac-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: rgba(20, 21, 24, 0.85);
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .cat-emote.visible {
+      opacity: 1;
+    }
+
+    .feed-cat-widget {
+      background: rgba(38, 38, 42, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* =========================================================
+       MACOS SPOTLIGHT SEARCH (⌘K) & RIGHT-CLICK CONTEXT MENU
+    ========================================================== */
+    .spotlight-backdrop {
+      animation: fadeQuick 0.14s ease forwards;
+    }
+
+    @keyframes fadeQuick {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .spotlight-box {
+      background: rgba(246, 246, 249, 0.86);
+      backdrop-filter: blur(36px) saturate(190%);
+      -webkit-backdrop-filter: blur(36px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid rgba(0, 0, 0, 0.18);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.38), 0 8px 24px rgba(0, 0, 0, 0.16);
+      animation: macWinPopOpen 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    body.glass-dark .spotlight-box {
+      background: rgba(30, 31, 36, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .mac-context-menu {
+      position: fixed;
+      min-width: 205px;
+      background: rgba(246, 246, 249, 0.86);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 8px;
+      padding: 4px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+      z-index: 9850;
+      animation: macWinPopOpen 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    body.glass-dark .mac-context-menu {
+      background: rgba(34, 35, 40, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .mac-context-item {
+      width: 100%;
+      text-align: left;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+
+    .mac-context-item:hover {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+
+    /* =========================================================
+       MACOS STICKY NOTE WIDGET (DESKTOP LAYER)
+    ========================================================== */
+    .mac-sticky-note {
+      position: absolute;
+      width: 215px;
+      background: rgba(254, 243, 162, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      color: #1C1917;
+      z-index: 18;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mac-sticky-note.dragging-sticky {
+      transition: none !important;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.26);
+      z-index: 45;
+    }
+
+    .sticky-header {
+      height: 20px;
+      background: rgba(250, 204, 21, 0.45);
+      border-bottom: 1px solid rgba(202, 138, 4, 0.25);
+      padding: 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: grab;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(113, 63, 18, 0.85);
+    }
+
+    .sticky-header:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body>
+  <!-- FULL-BLEED BLURRED EDITORIAL PORTRAIT WALLPAPER -->
+  <div id="wallpaperLayer" class="wallpaper-layer">
+    <img
+      id="wallpaperPortraitImg"
+      class="wallpaper-portrait-img"
+      src="./vlcsnap-2026-12-06-19h35m58s921.jpg"
+      onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=80';"
+      alt="Studio Portrait Wallpaper"
+    />
+  </div>
+
+  <!-- Analog Film Grain Overlay -->
+  <div class="grain-overlay" id="grainOverlay"></div>
+
+  <!-- TOP MACOS TRANSLUCENT MENU BAR (28px) -->
+  <header class="glass-bar fixed top-0 left-0 right-0 h-7 px-3 md:px-4 flex items-center justify-between z-[9000] text-[12px]">
+    <!-- Left Menu -->
+    <div class="flex items-center gap-3 md:gap-4">
+      <button
+        ondblclick="triggerAdminAuth()"
+        onclick="resetAllWindows()"
+        class="flex items-center gap-1.5 font-semibold tracking-tight hover:opacity-75 transition"
+        title="Click to reset windows • Double-click (or Ctrl+Alt+K) for Admin CMS"
+      >
+        <span class="text-[13px]"></span>
+        <span>SANKALP SINGH // JORDAN</span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1 opacity-90 font-normal">
+        <button onclick="openCategoryWindow('all')" class="px-2 py-0.5 rounded hover:bg-black/5 transition">Projects</button>
+        <button onclick="openWindow('about')" class="px-2 py-0.5 rounded hover:bg-black/5 transition">About</button>
+        <button onclick="openWindow('rates')" class="px-2 py-0.5 rounded hover:bg-black/5 transition">Contact</button>
+        <button onclick="openWindow('rates')" class="px-2 py-0.5 rounded hover:bg-black/5 transition">Rates</button>
+      </nav>
+    </div>
+
+    <!-- Right Controls & Live IST Clock -->
+    <div class="flex items-center gap-2 md:gap-3 text-[11px]">
+      <button onclick="openSpotlight()" class="hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/5 hover:bg-black/10 transition font-medium" title="macOS Spotlight Search (⌘K)">
+        <svg class="w-3 h-3 opacity-75" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+        </svg>
+        <span class="opacity-75 text-[10px]">⌘K</span>
+      </button>
+
+      <button onclick="toggleSoundEffects()" class="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-black/5 transition font-medium" title="Toggle Tactile OS & Cat Sound Effects">
+        <span id="sfxIcon">🔊</span>
+        <span id="sfxLabel" class="hidden sm:inline font-semibold">SFX: ON</span>
+      </button>
+
+      <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1 font-mono-code text-[10px] opacity-70">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> LOCAL
+      </span>
+
+      <button onclick="cycleGrain()" class="hidden md:flex items-center gap-1 px-2 py-0.5 rounded hover:bg-black/5 transition font-medium" title="Toggle Film Grain">
+        <span class="opacity-65">Grain:</span>
+        <span id="grainLabel" class="font-semibold">35mm</span>
+      </button>
+
+      <button onclick="cycleWallpaper()" class="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded hover:bg-black/5 transition font-medium" title="Switch Blurred Wallpaper">
+        <span class="opacity-65">BG:</span>
+        <span id="wallpaperLabel" class="font-semibold">Portrait</span>
+      </button>
+
+      <button onclick="toggleGlassTheme()" class="hidden lg:flex items-center gap-1 px-2 py-0.5 rounded hover:bg-black/5 transition font-medium" title="Switch Window Appearance">
+        <span id="glassThemeLabel">Light</span>
+      </button>
+
+      <!-- Live IST Clock -->
+      <div id="istClock" class="font-medium tabular-nums">Tue 12:54 AM</div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FLOATING MACOS ADMIN CMS CONTROL BAR (Hidden until unlocked)
+  ========================================================== -->
+  <div id="adminControlBar" class="hidden fixed top-9 left-1/2 -translate-x-1/2 z-[9400] glass-surface rounded-full px-3.5 py-1.5 flex items-center gap-2 shadow-2xl">
+    <span class="font-mono-code text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E85D2A] text-white">
+      ADMIN CMS
+    </span>
+    <button onclick="openAdminItemModal()" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#141518] text-white hover:bg-[#2563EB] transition">
+      + Add Artwork / Video
+    </button>
+    <button onclick="saveDesktopLayoutPositions()" id="savePositionsBtn" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/90 text-[#141518] border border-black/15 hover:bg-emerald-500 hover:text-white transition">
+      Save Icon Positions
+    </button>
+    <button onclick="openAdminSettingsModal()" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/90 text-[#141518] border border-black/15 hover:bg-black/5 transition">
+      Wallpaper &amp; Keys
+    </button>
+    <button onclick="exitAdminMode()" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-red-500/15 text-red-600 hover:bg-red-500 hover:text-white transition">
+      Exit
+    </button>
+  </div>
+
+  <!-- Admin Toast Notification -->
+  <div id="adminToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[9800] bg-[#141518]/95 text-white font-mono-code text-[11px] px-4 py-2 rounded-full shadow-xl border border-white/15"></div>
+
+  <!-- =========================================================
+       ADMIN LOGIN MODAL (macOS Passphrase Prompt)
+  ========================================================== -->
+  <div id="adminAuthModal" class="hidden fixed inset-0 z-[9700] bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalById('adminAuthModal', event)">
+    <div class="glass-surface w-full max-w-xs rounded-xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="window-titlebar justify-between">
+        <div class="flex items-center gap-1.5">
+          <button onclick="closeModalById('adminAuthModal')" class="traffic-btn traffic-close"></button>
+        </div>
+        <span class="text-[11px] font-semibold">System Preferences — Admin CMS</span>
+        <span class="w-3"></span>
+      </div>
+      <form onsubmit="verifyAdminPassphrase(event)" class="p-5 space-y-3 text-center">
+        <div class="w-11 h-11 mx-auto rounded-2xl bg-[#141518] text-white flex items-center justify-center font-bold text-base shadow-md">
+          
+        </div>
+        <div>
+          <h3 class="text-sm font-bold">Unlock Portfolio CMS</h3>
+          <p class="text-[11px] opacity-70 mt-0.5">Enter passphrase to upload artwork, reels &amp; arrange desktop icons.</p>
+        </div>
+        <input
+          type="password"
+          id="adminPassInput"
+          placeholder="Enter Admin Passphrase"
+          autocomplete="current-password"
+          class="w-full px-3 py-2 text-xs rounded-lg border border-black/15 bg-white/90 text-[#141518] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+          required
+        />
+        <div id="adminAuthError" class="hidden text-[11px] text-red-600 font-semibold">Incorrect passphrase. Try again.</div>
+        <button type="submit" class="w-full py-2 rounded-lg bg-[#141518] text-white text-xs font-semibold hover:bg-[#E85D2A] transition">
+          Unlock Desktop OS
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN ADD / EDIT ITEM MODAL (Cloudinary Direct Upload)
+  ========================================================== -->
+  <div id="adminItemModal" class="hidden fixed inset-0 z-[9700] bg-black/45 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalById('adminItemModal', event)">
+    <div class="glass-surface w-full max-w-lg max-h-[90vh] rounded-xl flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="window-titlebar justify-between">
+        <div class="flex items-center gap-1.5">
+          <button onclick="closeModalById('adminItemModal')" class="traffic-btn traffic-close"></button>
+        </div>
+        <span id="adminItemModalTitle" class="text-[11px] font-semibold">Upload New Artwork or Video Reel</span>
+        <span class="w-3"></span>
+      </div>
+
+      <form id="adminItemForm" onsubmit="saveAdminPortfolioItem(event)" class="p-5 overflow-y-auto window-scroll space-y-3.5 text-xs">
+        <input type="hidden" id="editItemId" value="" />
+
+        <!-- Media Type Selector -->
+        <div>
+          <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">1. Content Type</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="typeBtnArtwork" onclick="setAdminMediaType('artwork')" class="py-2 px-3 rounded-lg font-semibold border border-black/15 bg-[#141518] text-white transition">
+              🖼️ Artwork / Poster / UI
+            </button>
+            <button type="button" id="typeBtnVideo" onclick="setAdminMediaType('video')" class="py-2 px-3 rounded-lg font-semibold border border-black/15 bg-white/80 text-[#141518] transition">
+              🎬 Video Edit / Reel
+            </button>
+          </div>
+          <input type="hidden" id="itemMediaType" value="artwork" />
+        </div>
+
+        <!-- Cloudinary Drag & Drop Uploader -->
+        <div class="glass-card rounded-xl p-3.5 border-dashed border-2 border-black/20 text-center space-y-2" id="cloudinaryDropZone">
+          <div class="font-semibold text-xs">Drag &amp; Drop High-Res Image or MP4 Video Here</div>
+          <p class="text-[11px] opacity-70">Uploads directly to Cloudinary CDN &amp; auto-generates square desktop icon</p>
+          <div class="flex items-center justify-center gap-2">
+            <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#2563EB] text-white font-semibold text-[11px] hover:brightness-110 transition">
+              Choose File from Device
+              <input type="file" id="cloudinaryFileInput" accept="image/*,video/*" class="hidden" onchange="handleCloudinaryFileSelect(event)" />
+            </label>
+          </div>
+          <div id="uploadProgressWrap" class="hidden space-y-1 pt-1">
+            <div class="w-full h-1.5 bg-black/10 rounded-full overflow-hidden">
+              <div id="uploadProgressBar" class="h-full bg-[#E85D2A] transition-all duration-200" style="width: 0%"></div>
+            </div>
+            <div id="uploadStatusText" class="font-mono-code text-[10px] opacity-75">Uploading...</div>
+          </div>
+        </div>
+
+        <!-- Direct URL Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Media URL (Image / MP4 / YT / Vimeo)</label>
+            <input type="url" id="itemMediaUrl" required placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+          </div>
+          <div>
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Desktop Square Cover URL</label>
+            <input type="url" id="itemCoverUrl" required placeholder="Auto-filled or paste image URL" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+          </div>
+        </div>
+
+        <!-- Video Aspect Ratio -->
+        <div id="videoAspectRow" class="hidden grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Video Frame Aspect Ratio</label>
+            <select id="itemAspect" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]">
+              <option value="16:9">16:9 Widescreen (Cinema / YouTube)</option>
+              <option value="9:16">9:16 Vertical (Instagram Reel / Short)</option>
+              <option value="1:1">1:1 Square Loop</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Duration / FPS Tag</label>
+            <input type="text" id="itemDuration" value="00:45 • 24 FPS" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+          </div>
+        </div>
+
+        <!-- Title, Label & Dock Tool Filter -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Desktop Icon Label (ALL-CAPS)</label>
+            <input type="text" id="itemLabel" required maxlength="22" placeholder="e.g. OTOKI JAPAN" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518] uppercase" />
+          </div>
+          <div>
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Dock App Filter</label>
+            <select id="itemTool" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]">
+              <option value="Pr">Pr (Premiere Pro)</option>
+              <option value="Ae">Ae (After Effects)</option>
+              <option value="Ps">Ps (Affinity / Poster)</option>
+              <option value="Ai">Ai (Web / Vector)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Full Window Title, Client & Software -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Window Header Title</label>
+            <input type="text" id="itemTitle" required placeholder="e.g. OTOKI — JAPANESE EPISODE" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+          </div>
+          <div>
+            <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Client &amp; Year</label>
+            <input type="text" id="itemClient" value="Selected Work • 2026" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Software Stack (comma separated)</label>
+          <input type="text" id="itemSoftware" value="Premiere Pro, After Effects" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+        </div>
+
+        <div>
+          <label class="block font-mono-code text-[10px] uppercase opacity-70 mb-1">Project Brief / Story</label>
+          <textarea id="itemSummary" rows="2" required placeholder="Short creative breakdown, camera gear, or art direction notes..." class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]"></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-black/10">
+          <button type="button" id="deleteItemBtn" onclick="deleteCurrentAdminItem()" class="hidden px-3 py-2 rounded-lg bg-red-600 text-white font-semibold hover:bg-red-700 transition">
+            Delete Item
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModalById('adminItemModal')" class="px-3.5 py-2 rounded-lg border border-black/15 bg-white/80 font-semibold">
+              Cancel
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-[#E85D2A] text-white font-semibold hover:brightness-110 transition">
+              Publish to Desktop →
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN WALLPAPER & CLOUD SYNC SETTINGS MODAL
+  ========================================================== -->
+  <div id="adminSettingsModal" class="hidden fixed inset-0 z-[9700] bg-black/45 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalById('adminSettingsModal', event)">
+    <div class="glass-surface w-full max-w-md rounded-xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="window-titlebar justify-between">
+        <div class="flex items-center gap-1.5">
+          <button onclick="closeModalById('adminSettingsModal')" class="traffic-btn traffic-close"></button>
+        </div>
+        <span class="text-[11px] font-semibold">Wallpaper &amp; Cloud Sync Settings</span>
+        <span class="w-3"></span>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <!-- Wallpaper Customizer -->
+        <div class="space-y-2">
+          <label class="block font-mono-code text-[10px] uppercase opacity-70">Blurred Studio Portrait Wallpaper</label>
+          <div class="flex gap-2">
+            <input type="url" id="settingsWallpaperUrl" placeholder="Paste portrait image URL..." class="flex-1 px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+            <label class="cursor-pointer px-3 py-2 rounded-lg bg-[#141518] text-white font-semibold whitespace-nowrap hover:bg-[#2563EB] transition">
+              Upload Photo
+              <input type="file" accept="image/*" class="hidden" onchange="uploadWallpaperToCloudinary(event)" />
+            </label>
+          </div>
+          <button onclick="saveCustomWallpaper()" class="w-full py-2 rounded-lg bg-[#E85D2A] text-white font-semibold hover:brightness-110 transition">
+            Apply &amp; Save Wallpaper
+          </button>
+        </div>
+
+        <!-- Private SHA-256 Admin Passphrase Changer -->
+        <div class="space-y-2 pt-2 border-t border-black/10">
+          <label class="block font-mono-code text-[10px] uppercase opacity-70">Change Private Admin Passphrase (SHA-256 Encrypted)</label>
+          <div class="flex gap-2">
+            <input type="password" id="newAdminPassInput" placeholder="Enter new secret passphrase..." class="flex-1 px-3 py-2 rounded-lg border border-black/15 bg-white/90 text-[#141518]" />
+            <button type="button" onclick="updatePrivateAdminPassword()" class="px-3 py-2 rounded-lg bg-[#141518] text-white font-semibold whitespace-nowrap hover:bg-emerald-600 transition">
+              Update Pass
+            </button>
+          </div>
+          <div id="generatedHashBox" class="hidden glass-card rounded-lg p-2.5 font-mono-code text-[10px] space-y-1">
+            <div class="text-emerald-700 font-bold">✓ Password updated on this browser!</div>
+            <div class="opacity-75">To lock this password across all devices, copy this hash into <code class="bg-black/10 px-1 rounded">adminPasswordHash</code> in <code class="bg-black/10 px-1 rounded">index.html</code>:</div>
+            <div class="flex items-center gap-1.5 pt-0.5">
+              <input type="text" id="generatedHashOutput" readonly class="flex-1 px-2 py-1 rounded bg-black/5 text-[10px] select-all" />
+              <button type="button" onclick="copyGeneratedHash()" class="px-2 py-1 rounded bg-[#2563EB] text-white font-semibold">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cloud Sync Status Info -->
+        <div class="glass-card rounded-lg p-3 space-y-1.5 font-mono-code text-[10px]">
+          <div class="font-bold text-[11px]">Cloud Sync Status</div>
+          <div id="cloudConfigStatusText" class="opacity-80 leading-relaxed"></div>
+          <p class="opacity-65 pt-1">
+            Security Note: Use Supabase Auth + RLS policies so public visitors only have <code class="bg-black/10 px-1 rounded">SELECT</code> permission while only your authenticated admin user can <code class="bg-black/10 px-1 rounded">INSERT/UPDATE/DELETE</code>.
+          </p>
+        </div>
+
+        <div class="flex justify-between pt-1">
+          <button onclick="resetToSeedDefaults()" class="text-[11px] text-red-600 font-semibold hover:underline">
+            Reset Default Projects
+          </button>
+          <button onclick="closeModalById('adminSettingsModal')" class="px-4 py-1.5 rounded-lg bg-[#141518] text-white font-semibold">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DESKTOP VIEWPORT WORKSPACE (md and up)
+  ========================================================== -->
+  <main id="desktopCanvas" class="hidden md:block relative w-screen h-screen pt-7 pb-16 overflow-hidden" onclick="deselectIcons(event); hideContextMenu();" oncontextmenu="handleDesktopContextMenu(event)">
+
+    <!-- Scattered Artwork Icons Container -->
+    <div id="desktopIconsLayer" class="relative w-full h-full"></div>
+
+    <!-- Interactive macOS Sticky Note Widget (Desktop Layer) -->
+    <aside id="desktopStickyNote" class="mac-sticky-note" style="top: 54px; right: 24px;">
+      <div class="sticky-header" onmousedown="startStickyDrag(event)">
+        <span>📌 Sticky Note</span>
+        <button onclick="toggleStickyNoteVisibility(false)" class="hover:text-black font-bold px-1" title="Hide Sticky Note">✕</button>
+      </div>
+      <div class="p-3 space-y-2 text-[11px] leading-snug">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1 font-bold text-[10px] uppercase text-emerald-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span> Booking Open
+          </span>
+          <span class="font-mono-code text-[9px] opacity-65">2026</span>
+        </div>
+        <div
+          id="stickyNoteEditable"
+          contenteditable="false"
+          class="font-medium text-[#292524] outline-none rounded px-0.5"
+        >
+          • 48-hr Reel Turnaround<br/>
+          • Commercial &amp; Culinary Edits<br/>
+          • Motion &amp; Web Systems
+        </div>
+        <div class="pt-1 flex items-center justify-between gap-1.5">
+          <button onclick="openWindow('rates')" class="flex-1 py-1 px-2 rounded bg-[#18181B] text-white font-semibold text-[10px] hover:bg-[#E85D2A] transition">
+            Book a Slot →
+          </button>
+          <button onclick="openSpotlight()" class="py-1 px-2 rounded bg-black/10 hover:bg-black/20 font-semibold text-[10px]" title="Quick Search (⌘K)">
+            ⌘K
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Floating Windows Container -->
+    <div id="windowsLayer" class="absolute inset-0 pointer-events-none"></div>
+
+    <!-- =========================================================
+         BOTTOM-LEFT PIXEL CAT "FEED CAT" SWITCH
+    ========================================================== -->
+    <div class="fixed bottom-3.5 left-4 z-[9500]">
+      <label class="feed-cat-widget flex items-center gap-2.5 px-3 py-1.5 rounded-full cursor-pointer select-none text-white hover:border-white/35 transition">
+        <span class="text-xs leading-none" aria-hidden="true">🐟</span>
+        <span class="font-mono-code text-[10px] font-semibold tracking-wider uppercase">Feed Cat</span>
+        <span class="relative inline-flex items-center">
+          <input type="checkbox" id="feedCatToggle" class="sr-only peer" onchange="toggleFeedCatMode(this.checked)" />
+          <span class="w-8 h-4 bg-white/20 rounded-full peer peer-checked:bg-[#E85D2A] transition-colors"></span>
+          <span class="absolute left-0.5 top-0.5 w-3 h-3 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4"></span>
+        </span>
+      </label>
+    </div>
+
+    <!-- =========================================================
+         PIXELATED DESKTOP CAT COMPANION (ONEKO STYLE)
+    ========================================================== -->
+    <div id="pixelCat" class="pixel-cat-companion cat-walking" title="Desktop Cat — Toggle 'Feed Cat' in the bottom-left to make it follow you!">
+      <div id="catEmote" class="cat-emote">!</div>
+      <svg class="pixel-cat-sprite" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="2" width="2" height="2" fill="#18181B"/>
+        <rect x="10" y="2" width="2" height="2" fill="#18181B"/>
+        <rect x="4" y="3" width="1" height="1" fill="#F472B6"/>
+        <rect x="10" y="3" width="1" height="1" fill="#F472B6"/>
+        <rect x="3" y="4" width="9" height="5" fill="#18181B"/>
+        <rect x="2" y="5" width="11" height="3" fill="#18181B"/>
+        <rect x="5" y="6" width="1" height="1" fill="#FACC15"/>
+        <rect x="9" y="6" width="1" height="1" fill="#FACC15"/>
+        <rect x="7" y="7" width="1" height="1" fill="#FB7185"/>
+        <rect x="4" y="9" width="7" height="1" fill="#E85D2A"/>
+        <rect x="3" y="10" width="8" height="3" fill="#18181B"/>
+        <rect x="1" y="8" width="1" height="3" fill="#18181B"/>
+        <rect x="2" y="10" width="1" height="2" fill="#18181B"/>
+        <rect x="4" y="13" width="2" height="2" fill="#FFFFFF"/>
+        <rect x="9" y="13" width="2" height="2" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         BOTTOM AUTHENTIC DARK FROSTED MACOS DOCK
+    ========================================================== -->
+    <div class="fixed bottom-3 left-1/2 -translate-x-1/2 z-[9500]">
+      <div class="os-dock flex items-center gap-2">
+
+        <!-- 1. Premiere Pro (Pr) -->
+        <button onclick="openSoftwareFilter('Pr', 'Premiere Pro')" class="dock-item relative group flex flex-col items-center" title="Premiere Pro — Video Editing Cuts">
+          <div class="dock-squircle bg-[#00005B] border border-[#9999FF]/50 text-[#9999FF] font-bold text-[15px] tracking-tight">
+            Pr
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">Premiere Pro</span>
+        </button>
+
+        <!-- 2. After Effects (Ae) -->
+        <button onclick="openSoftwareFilter('Ae', 'After Effects')" class="dock-item relative group flex flex-col items-center" title="After Effects — Motion Graphics">
+          <div class="dock-squircle bg-[#00005B] border border-[#9999FF]/50 text-[#9999FF] font-bold text-[15px] tracking-tight">
+            Ae
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">After Effects</span>
+        </button>
+
+        <!-- 3. Photoshop / Affinity Photo (Ps) -->
+        <button onclick="openSoftwareFilter('Ps', 'Affinity Photo & Posters')" class="dock-item relative group flex flex-col items-center" title="Photoshop / Affinity — Poster & Key Art">
+          <div class="dock-squircle bg-[#001E36] border border-[#31A8FF]/50 text-[#31A8FF] font-bold text-[15px] tracking-tight">
+            Ps
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">Posters &amp; Affinity</span>
+        </button>
+
+        <!-- 4. Illustrator / Web Vector (Ai) -->
+        <button onclick="openSoftwareFilter('Ai', 'Web & Vector Systems')" class="dock-item relative group flex flex-col items-center" title="Illustrator / Web — UI & Vector Systems">
+          <div class="dock-squircle bg-[#330000] border border-[#FF9A00]/50 text-[#FF9A00] font-bold text-[15px] tracking-tight">
+            Ai
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">Web &amp; Vector</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="dock-divider"></div>
+
+        <!-- 5. Apple Notes -->
+        <button onclick="openWindow('about')" class="dock-item relative group flex flex-col items-center" title="Notes — About Sankalp & Gear">
+          <div class="dock-squircle bg-[#F9F9FB] overflow-hidden flex flex-col border border-black/10">
+            <div class="w-full h-2.5 bg-gradient-to-b from-[#FFD60A] to-[#FFCC00] border-b border-black/10"></div>
+            <div class="flex-1 w-full px-1.5 py-1 flex flex-col justify-evenly">
+              <div class="h-[1.5px] w-full bg-gray-300 rounded"></div>
+              <div class="h-[1.5px] w-full bg-gray-300 rounded"></div>
+              <div class="h-[1.5px] w-3/4 bg-gray-300 rounded"></div>
+            </div>
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">About.txt</span>
+        </button>
+
+        <!-- 6. Apple Photos / Showreel -->
+        <button onclick="openProjectWindow('showreel-2026')" class="dock-item relative group flex flex-col items-center" title="Showreel 2026 — Director's Cut">
+          <div class="dock-squircle bg-white border border-black/10 relative">
+            <svg viewBox="0 0 36 36" class="w-7 h-7">
+              <ellipse cx="18" cy="9.5" rx="3.2" ry="6" fill="#FF3B30" opacity="0.9"/>
+              <ellipse cx="24" cy="12" rx="3.2" ry="6" transform="rotate(45 24 12)" fill="#FF9500" opacity="0.9"/>
+              <ellipse cx="26.5" cy="18" rx="3.2" ry="6" transform="rotate(90 26.5 18)" fill="#FFCC00" opacity="0.9"/>
+              <ellipse cx="24" cy="24" rx="3.2" ry="6" transform="rotate(135 24 24)" fill="#34C759" opacity="0.9"/>
+              <ellipse cx="18" cy="26.5" rx="3.2" ry="6" fill="#00C7BE" opacity="0.9"/>
+              <ellipse cx="12" cy="24" rx="3.2" ry="6" transform="rotate(45 12 24)" fill="#007AFF" opacity="0.9"/>
+              <ellipse cx="9.5" cy="18" rx="3.2" ry="6" transform="rotate(90 9.5 18)" fill="#5856D6" opacity="0.9"/>
+              <ellipse cx="12" cy="12" rx="3.2" ry="6" transform="rotate(135 12 12)" fill="#AF52DE" opacity="0.9"/>
+            </svg>
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">Showreel 2026</span>
+        </button>
+
+        <!-- 7. Instagram -->
+        <a href="https://www.instagram.com/rockstar2011.mkv/?hl=en" target="_blank" rel="noopener noreferrer" class="dock-item relative group flex flex-col items-center" title="Instagram — @sankalpsingh">
+          <div class="dock-squircle text-white" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">Instagram</span>
+        </a>
+
+        <!-- 8. WhatsApp Direct DM -->
+        <button onclick="openWhatsAppDM()" class="dock-item relative group flex flex-col items-center" title="WhatsApp — Direct Message">
+          <div class="dock-squircle bg-gradient-to-b from-[#25D366] to-[#128C7E] text-white border border-white/25">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 004.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.97 0-2.663-1.037-5.167-2.92-7.049A9.903 9.903 0 0012.031 2zm5.822 14.129c-.246.693-1.434 1.326-1.988 1.409-.51.076-1.155.109-1.864-.116-.431-.137-.983-.32-1.69-.625-2.974-1.284-4.916-4.281-5.064-4.479-.148-.197-1.209-1.609-1.209-3.069 0-1.46.765-2.178 1.037-2.475.272-.297.593-.371.79-.371.198 0 .395.002.568.01.182.009.426-.069.667.509.247.594.839 2.054.913 2.203.074.148.123.321.025.519-.099.198-.148.321-.296.494-.148.173-.312.386-.445.519-.148.148-.303.309-.13.606.173.297.768 1.267 1.649 2.053 1.133 1.01 2.088 1.323 2.385 1.471.296.148.469.124.642-.074.173-.198.741-.865.938-1.162.198-.297.395-.247.667-.148.272.099 1.729.815 2.025.964.297.148.494.222.568.346.074.123.074.716-.172 1.409z"/>
+            </svg>
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">WhatsApp</span>
+        </button>
+
+        <!-- 9. Apple Mail -->
+        <button onclick="openWindow('rates')" class="dock-item relative group flex flex-col items-center" title="Mail — Project Inquiry & Rates">
+          <div class="dock-squircle bg-gradient-to-b from-[#38BDF8] to-[#0284C7] text-white border border-white/25">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+            </svg>
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">Contact &amp; Rates</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="dock-divider"></div>
+
+        <!-- 9. macOS Mesh Trash Can -->
+        <button onclick="closeAllWindows()" class="dock-item relative group flex flex-col items-center" title="Close All Open Windows">
+          <div class="dock-squircle bg-gradient-to-b from-[#E5E7EB] to-[#9CA3AF] border border-white/50 text-[#374151]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13a2 2 0 01-2 2H9a2 2 0 01-2-2L6 7zm3-3h6a1 1 0 011 1v2H8V5a1 1 0 011-1zm1 6v8m4-8v8"/>
+            </svg>
+          </div>
+          <span class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#18181B]/90 text-white text-[10px] font-medium px-2 py-0.5 rounded-md whitespace-nowrap">Close All</span>
+        </button>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       MACOS SPOTLIGHT SEARCH MODAL (⌘K / Ctrl+K)
+  ========================================================== -->
+  <div id="spotlightBackdrop" class="hidden spotlight-backdrop fixed inset-0 z-[9800] bg-black/25 backdrop-blur-[2px] flex items-start justify-center pt-[16vh] px-4" onclick="closeSpotlight(event)">
+    <div class="spotlight-box w-full max-w-lg rounded-2xl overflow-hidden" onclick="event.stopPropagation()">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-black/10">
+        <svg class="w-5 h-5 opacity-55 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input
+          type="text"
+          id="spotlightInput"
+          placeholder="Spotlight Search — Projects, Reels, Rates, About, Feed Cat..."
+          class="w-full bg-transparent text-base font-normal focus:outline-none"
+          oninput="renderSpotlightResults(this.value)"
+          onkeydown="handleSpotlightKeydown(event)"
+        />
+        <span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded bg-black/10 opacity-65 shrink-0">ESC</span>
+      </div>
+      <div id="spotlightResultsList" class="max-h-72 overflow-y-auto window-scroll p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RIGHT-CLICK DESKTOP CONTEXT MENU
+  ========================================================== -->
+  <div id="desktopContextMenu" class="hidden mac-context-menu" onclick="event.stopPropagation()">
+    <button class="mac-context-item" onclick="hideContextMenu(); openSpotlight();">
+      <span>Spotlight Search</span>
+      <span class="font-mono-code text-[10px] opacity-60">⌘K</span>
+    </button>
+    <button class="mac-context-item" onclick="hideContextMenu(); openCategoryWindow();">
+      <span>Browse All Works</span>
+      <span class="font-mono-code text-[10px] opacity-60">⌘O</span>
+    </button>
+    <div class="my-1 border-t border-black/10"></div>
+    <button class="mac-context-item" onclick="hideContextMenu(); arrangeIconsNeatly();">
+      <span>Clean Up Desktop Icons</span>
+      <span class="text-[11px] opacity-70">⊞</span>
+    </button>
+    <button class="mac-context-item" onclick="hideContextMenu(); toggleStickyNoteVisibility(true);">
+      <span>Show Sticky Note</span>
+      <span class="text-[11px] opacity-70">📌</span>
+    </button>
+    <button class="mac-context-item" onclick="hideContextMenu(); const cb = document.getElementById('feedCatToggle'); cb.checked = !cb.checked; toggleFeedCatMode(cb.checked);">
+      <span>Toggle Feed Cat</span>
+      <span class="text-[11px] opacity-70">🐟</span>
+    </button>
+    <div class="my-1 border-t border-black/10"></div>
+    <button class="mac-context-item" onclick="hideContextMenu(); copyPortfolioUrl();">
+      <span>Copy Portfolio Link</span>
+      <span class="text-[11px] opacity-70">🔗</span>
+    </button>
+    <button class="mac-context-item" onclick="hideContextMenu(); triggerAdminAuth();">
+      <span>Admin CMS Mode</span>
+      <span class="font-mono-code text-[10px] opacity-60">⌃⌥K</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MOBILE FALLBACK WORKSPACE (< 768px)
+  ========================================================== -->
+  <section class="md:hidden relative z-10 pt-11 pb-24 px-4 min-h-screen flex flex-col justify-between">
+    <div>
+      <!-- Mobile Hero Card -->
+      <div class="glass-surface rounded-2xl p-4 mb-5">
+        <div class="flex items-center justify-between font-mono-code text-[10px] mb-1.5" style="color: var(--text-secondary);">
+          <span>SANKALP SINGH // JORDAN</span>
+          <button onclick="triggerAdminAuth()" class="inline-flex items-center gap-1 text-emerald-600 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> CMS
+          </button>
+        </div>
+        <h1 class="text-lg font-bold tracking-tight">Video Editor, Motion &amp; Visual Designer</h1>
+        <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-secondary);">
+          Tap any cover tile below to view high-res artworks, play reels, or inspect web builds.
+        </p>
+        <div class="mt-3 pt-3 border-t border-black/10 flex gap-2">
+          <button onclick="openMobileProject('showreel-2026')" class="flex-1 bg-[#141518] text-white text-xs font-semibold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5">
+            <span>▶</span> Showreel 2026
+          </button>
+          <button onclick="openWhatsAppDM()" class="bg-[#25D366] text-white text-xs font-semibold py-2 px-3 rounded-xl">
+            WhatsApp
+          </button>
+          <button onclick="openMobileUtility('rates')" class="bg-[#E85D2A] text-white text-xs font-semibold py-2 px-3 rounded-xl">
+            Rates
+          </button>
+        </div>
+      </div>
+
+      <!-- Square Cover Art Grid -->
+      <div class="grid grid-cols-3 gap-3.5" id="mobileArtworkGrid"></div>
+    </div>
+  </section>
+
+  <!-- Mobile Sheet Modal -->
+  <div id="mobileSheetBackdrop" class="hidden md:hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-[9600] flex items-end" onclick="closeMobileSheet(event)">
+    <div id="mobileSheetContent" class="mobile-sheet-enter glass-surface w-full max-h-[88vh] rounded-t-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <div class="window-titlebar px-4 shrink-0 justify-between">
+        <span id="mobileSheetTitle" class="text-xs font-semibold truncate">Information about: Project</span>
+        <button onclick="closeMobileSheet()" class="w-5 h-5 rounded-full bg-[#FF5F56] text-white font-bold text-[10px] flex items-center justify-center">✕</button>
+      </div>
+      <div id="mobileSheetBody" class="p-4 overflow-y-auto window-scroll"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC, CLOUDINARY UPLOAD & SUPABASE SYNC
+  ========================================================== -->
+  <script>
+    // =========================================================================
+    // 1. ADMIN CMS CONFIGURATION (PRE-CONFIGURED WITH CLOUDINARY & SUPABASE)
+    // =========================================================================
+    const ADMIN_CONFIG = {
+      adminPasswordHash: 'e96d1e54885360ef63db5dff41ce26076b471210c296bd3afc81dfc0e1577a405966a559017f1a189b5fc1a1df82', // SHA-256 for default 'jordan2026'
+      cloudinaryCloudName: 'z3ond2of',
+      cloudinaryUploadPreset: 'cmron45g',
+      supabaseUrl: 'https://bearojxxauvjshptmszr.supabase.co',
+      supabaseAnonKey: 'sb_publishable_2Rn-s0dwgZGsThlJXtlIaw_1O19JYlt',
+      defaultWallpaperUrl: './vlcsnap-2026-12-06-19h35m58s921.jpg',
+      whatsappNumber: '919639879534', // Apna 10-digit number 91 ke saath yahan dalein (e.g. '919876543210')
+      whatsappPrefillText: 'Hi Sankalp! I saw your portfolio OS and would love to discuss a project.'
+    };
+
+    const LOCAL_STORAGE_ITEMS_KEY = 'sankalp_os_portfolio_items_v1';
+    const LOCAL_STORAGE_SETTINGS_KEY = 'sankalp_os_settings_v1';
+    const LOCAL_STORAGE_PASS_HASH_KEY = 'sankalp_os_admin_hash_v1';
+    const LOCAL_STORAGE_STICKY_KEY = 'sankalp_os_sticky_v1';
+    const LOCAL_STORAGE_LOCKOUT_KEY = 'sankalp_os_lockout_until_v1';
+
+    async function sha256Hex(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // Secret Admin Shortcut: Ctrl + Alt + K | Spotlight: Cmd+K / Ctrl+K | Close: Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        triggerAdminAuth();
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const backdrop = document.getElementById('spotlightBackdrop');
+        if (backdrop && !backdrop.classList.contains('hidden')) closeSpotlight();
+        else openSpotlight();
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        closeSpotlight();
+        hideContextMenu();
+      }
+    });
+
+    function openWhatsAppDM() {
+      playOSSound('pop');
+      const cleanNumber = String(ADMIN_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+      const text = encodeURIComponent(ADMIN_CONFIG.whatsappPrefillText || 'Hi! I saw your portfolio.');
+      const waUrl = cleanNumber
+        ? `https://wa.me/${cleanNumber}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeSafeUrl(url, fallback = '') {
+      if (!url || typeof url !== 'string') return fallback;
+      const trimmed = url.trim();
+      if (trimmed.startsWith('./') || trimmed.startsWith('/')) return trimmed;
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+      } catch (e) {
+        return fallback;
+      }
+      return fallback;
+    }
+
+    // =========================================================================
+    // 2. SEED PORTFOLIO DATA (ARTWORKS + VIDEOS)
+    // =========================================================================
+    const SEED_PROJECTS = [
+      {
+        id: 'showreel-2026',
+        label: 'SHOWREEL 2026',
+        title: 'SHOWREEL 2026 — DIRECTOR CUT',
+        media_type: 'video',
+        tool: 'Pr',
+        category: 'Commercial Reel',
+        client: 'Director Cut • 2026',
+        aspect: '16:9',
+        duration: '01:08 • 24 FPS',
+        media_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+        cover_url: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=400&q=80',
+        x: 9,
+        y: 11,
+        software: ['Premiere Pro', 'After Effects', 'Canon M50'],
+        summary: 'Fast-paced commercial edits, hospitality films, and bespoke kinetic typography cut on Premiere Pro and After Effects.'
+      },
+      {
+        id: 'nksha-culinary',
+        label: 'NKSHA CULINARY',
+        title: 'NKSHA — TASTING TABLE FILM',
+        media_type: 'video',
+        tool: 'Pr',
+        category: 'Documentary & Culinary',
+        client: 'Nksha Restaurant',
+        aspect: '16:9',
+        duration: '02:15 • 24 FPS',
+        media_url: 'https://www.youtube.com/watch?v=LXb3EKWsInQ',
+        cover_url: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=400&q=80',
+        x: 56,
+        y: 12,
+        software: ['Premiere Pro', 'Canon M50', 'Sound Design'],
+        summary: 'Atmospheric kitchen documentary highlighting open-flame plating, ASMR culinary foley, and warm tungsten color grading.'
+      },
+      {
+        id: 'efemmera-keyart',
+        label: 'EFEMMERA',
+        title: 'EFEMMERA — SONIC COVER ART',
+        media_type: 'artwork',
+        tool: 'Ps',
+        category: 'Motion & Key Art',
+        client: 'Independent Release',
+        aspect: '1:1',
+        duration: 'ARTWORK • 300 DPI',
+        media_url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
+        cover_url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80',
+        x: 64,
+        y: 9,
+        software: ['Affinity Photo', 'After Effects'],
+        summary: 'Radial cobalt halo artwork and analog lens bloom study created for an electronic EP cover.'
+      },
+      {
+        id: 'roast-rhythm',
+        label: 'ROAST & RHYTHM',
+        title: 'ROAST & RHYTHM — 9:16 REEL',
+        media_type: 'video',
+        tool: 'Pr',
+        category: 'Commercial Reel',
+        client: 'Artisan Coffee Co.',
+        aspect: '9:16',
+        duration: '00:34 • 60 FPS',
+        media_url: 'https://www.youtube.com/watch?v=jNQXAC9IVRw',
+        cover_url: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80',
+        x: 59,
+        y: 26,
+        software: ['Premiere Pro', 'Speed Ramping'],
+        summary: 'Beat-synced vertical espresso reel combining macro extraction shots with rhythmic whip-pan transitions.'
+      },
+      {
+        id: 'riso-posters',
+        label: 'RISO ARCHIVE',
+        title: 'SWISS RISOGRAPH POSTER SERIES',
+        media_type: 'artwork',
+        tool: 'Ps',
+        category: 'Print & Poster Design',
+        client: 'Visual Archive',
+        aspect: '4:5',
+        duration: 'PRINT • RISOGRAPH',
+        media_url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=85',
+        cover_url: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=400&q=80',
+        x: 53,
+        y: 38,
+        software: ['Affinity Photo', 'Halftone Lab'],
+        summary: 'Two-color risograph poster explorations combining brutalist Swiss grid typography with distressed halftone textures.'
+      },
+      {
+        id: 'kinetic-promo',
+        label: 'KINETIC DROP',
+        title: 'STREETWEAR KINETIC DROP',
+        media_type: 'video',
+        tool: 'Ae',
+        category: 'Motion & Graphics',
+        client: 'Apparel Capsule',
+        aspect: '9:16',
+        duration: '00:22 • 30 FPS',
+        media_url: 'https://www.youtube.com/watch?v=ysz5S6PUM-U',
+        cover_url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=400&q=80',
+        x: 78,
+        y: 34,
+        software: ['After Effects', 'Displacement Maps'],
+        summary: 'Mixed-media promo reel blending scanned paper tear overlays, CRT scanlines, and custom kinetic type.'
+      },
+      {
+        id: 'zephyris-web',
+        label: 'ZEPHYRIS WEB',
+        title: 'ZEPHYRIS DESIGNS — INTERACTIVE UI',
+        media_type: 'artwork',
+        tool: 'Ai',
+        category: 'Web & UI Design',
+        client: 'Zephyris Designs',
+        aspect: '16:9',
+        duration: 'WEB SYSTEM • LIVE',
+        media_url: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85',
+        cover_url: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=400&q=80',
+        x: 82,
+        y: 37,
+        software: ['Wix Studio', 'GSAP', 'Tailwind CSS'],
+        summary: 'Editorial agency portfolio architecture featuring smooth scroll choreography and responsive bento case studies.'
+      },
+      {
+        id: 'street-capsule',
+        label: 'MERCH LOOKBOOK',
+        title: 'CAPSULE MERCH & BRANDING',
+        media_type: 'artwork',
+        tool: 'Ps',
+        category: 'Brand Identity',
+        client: 'Limited Capsule',
+        aspect: '1:1',
+        duration: 'BRANDING • 2025',
+        media_url: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=85',
+        cover_url: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=400&q=80',
+        x: 52,
+        y: 63,
+        software: ['Affinity Photo', 'Print Specs'],
+        summary: 'Apparel screenprint graphics, woven neck-label typography, and studio flat-lay lookbook photography.'
+      },
+      {
+        id: 'otoki-series',
+        label: 'OTOKI EPISODE',
+        title: 'OTOKI — JAPANESE CRAFT SERIES',
+        media_type: 'video',
+        tool: 'Ae',
+        category: 'Documentary & Culinary',
+        client: 'Otoki Dining',
+        aspect: '9:16',
+        duration: '00:52 • 24 FPS',
+        media_url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
+        cover_url: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80',
+        x: 72,
+        y: 47,
+        software: ['Premiere Pro', 'After Effects'],
+        summary: 'Multi-part chef storytelling reels featuring minimalist Japanese title cards and warm film emulation.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let portfolioItems = [];
+    let isAdminMode = false;
+    let highestZIndex = 100;
+    const openWindowsMap = {};
+    const grainStates = ['35mm', 'Heavy', 'Off'];
+    let currentGrainIdx = 0;
+    const wallpaperStates = ['Portrait', 'Studio', 'Mist'];
+    let currentWallpaperIdx = 0;
+    let isDarkGlass = false;
+
+    let soundEffectsEnabled = true;
+    let audioCtx = null;
+    let spotlightSelectedIndex = 0;
+    let currentSpotlightItems = [];
+    let failedLoginAttempts = 0;
+    let loginLockoutUntil = Number(localStorage.getItem(LOCAL_STORAGE_LOCKOUT_KEY) || 0);
+
+    // =========================================================================
+    // 4. TACTILE MACOS & CAT WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    function getAudioContext() {
+      if (!soundEffectsEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playOSSound(type) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'pop') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.065);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === 'close') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.065);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === 'click') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(900, now);
+        osc.frequency.exponentialRampToValueAtTime(300, now + 0.022);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.03);
+      } else if (type === 'meow') {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(560, now);
+        osc.frequency.exponentialRampToValueAtTime(840, now + 0.09);
+        osc.frequency.exponentialRampToValueAtTime(480, now + 0.26);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.07, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+    }
+
+    function toggleSoundEffects() {
+      soundEffectsEnabled = !soundEffectsEnabled;
+      document.getElementById('sfxIcon').textContent = soundEffectsEnabled ? '🔊' : '🔇';
+      document.getElementById('sfxLabel').textContent = soundEffectsEnabled ? 'SFX: ON' : 'SFX: OFF';
+      if (soundEffectsEnabled) playOSSound('pop');
+    }
+
+    function isSupabaseConfigured() {
+      return (
+        ADMIN_CONFIG.supabaseUrl &&
+        ADMIN_CONFIG.supabaseUrl.startsWith('http') &&
+        ADMIN_CONFIG.supabaseAnonKey &&
+        ADMIN_CONFIG.supabaseAnonKey.length > 20
+      );
+    }
+
+    function isCloudinaryConfigured() {
+      return (
+        ADMIN_CONFIG.cloudinaryCloudName &&
+        ADMIN_CONFIG.cloudinaryCloudName.trim().length > 0 &&
+        ADMIN_CONFIG.cloudinaryUploadPreset &&
+        ADMIN_CONFIG.cloudinaryUploadPreset.trim().length > 0
+      );
+    }
+
+    function getSupabaseHeaders(extraHeaders = {}) {
+      const key = ADMIN_CONFIG.supabaseAnonKey.trim();
+      const headers = {
+        apikey: key,
+        'Content-Type': 'application/json',
+        ...extraHeaders
+      };
+      if (key.startsWith('eyJ')) {
+        headers.Authorization = `Bearer ${key}`;
+      }
+      return headers;
+    }
+
+    // =========================================================================
+    // 5. LOAD & SYNC PORTFOLIO DATA (SUPABASE CLOUD + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    async function loadPortfolioData() {
+      const syncBadge = document.getElementById('syncStatusBadge');
+
+      if (isSupabaseConfigured()) {
+        try {
+          const res = await fetch(`${ADMIN_CONFIG.supabaseUrl}/rest/v1/portfolio_items?select=*&order=created_at.asc`, {
+            headers: getSupabaseHeaders()
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (Array.isArray(rows) && rows.length > 0) {
+              portfolioItems = rows;
+              localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(portfolioItems));
+              if (syncBadge) syncBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> CLOUD`;
+            } else {
+              portfolioItems = [...SEED_PROJECTS];
+              await syncAllItemsToSupabase(portfolioItems);
+              if (syncBadge) syncBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> CLOUD`;
+            }
+          } else {
+            throw new Error('Supabase fetch error');
+          }
+        } catch (err) {
+          console.warn('Supabase fallback to localStorage:', err);
+          portfolioItems = getLocalPortfolioItems();
+          if (syncBadge) syncBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> LOCAL`;
+        }
+      } else {
+        portfolioItems = getLocalPortfolioItems();
+        if (syncBadge) syncBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> LOCAL`;
+      }
+
+      await loadWallpaperSetting();
+      loadStickyNoteState();
+      renderDesktopIcons();
+      renderMobileGrid();
+    }
+
+    function loadStickyNoteState() {
+      try {
+        const savedSticky = JSON.parse(localStorage.getItem(LOCAL_STORAGE_STICKY_KEY) || 'null');
+        const noteEl = document.getElementById('desktopStickyNote');
+        const editEl = document.getElementById('stickyNoteEditable');
+        if (savedSticky && noteEl && editEl) {
+          if (typeof savedSticky.text === 'string' && savedSticky.text.trim().length > 0) {
+            editEl.innerHTML = escapeHTML(savedSticky.text).replace(/\n/g, '<br/>');
+          }
+          if (savedSticky.hidden) noteEl.classList.add('hidden');
+        }
+      } catch (e) {}
+    }
+
+    function saveStickyNoteState() {
+      const noteEl = document.getElementById('desktopStickyNote');
+      const editEl = document.getElementById('stickyNoteEditable');
+      if (!noteEl || !editEl) return;
+      const plainText = editEl.innerText || '';
+      localStorage.setItem(LOCAL_STORAGE_STICKY_KEY, JSON.stringify({
+        text: plainText,
+        hidden: noteEl.classList.contains('hidden')
+      }));
+    }
+
+    async function loadWallpaperSetting() {
+      let wallpaperUrl = sanitizeSafeUrl(ADMIN_CONFIG.defaultWallpaperUrl, './vlcsnap-2026-12-06-19h35m58s921.jpg');
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(LOCAL_STORAGE_SETTINGS_KEY) || '{}');
+        if (savedSettings.wallpaperUrl) wallpaperUrl = sanitizeSafeUrl(savedSettings.wallpaperUrl, wallpaperUrl);
+      } catch (e) {}
+
+      if (isSupabaseConfigured()) {
+        try {
+          const res = await fetch(`${ADMIN_CONFIG.supabaseUrl}/rest/v1/site_settings?id=eq.main&select=*`, {
+            headers: getSupabaseHeaders()
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            if (rows && rows[0] && rows[0].wallpaper_url) {
+              wallpaperUrl = sanitizeSafeUrl(rows[0].wallpaper_url, wallpaperUrl);
+            }
+          }
+        } catch (e) {}
+      }
+
+      const img = document.getElementById('wallpaperPortraitImg');
+      if (img && wallpaperUrl) img.src = wallpaperUrl;
+    }
+
+    function getLocalPortfolioItems() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_ITEMS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(SEED_PROJECTS));
+      return [...SEED_PROJECTS];
+    }
+
+    async function upsertItemToStorage(item) {
+      const idx = portfolioItems.findIndex(p => p.id === item.id);
+      if (idx >= 0) portfolioItems[idx] = item;
+      else portfolioItems.push(item);
+
+      localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(portfolioItems));
+
+      if (isSupabaseConfigured()) {
+        try {
+          await fetch(`${ADMIN_CONFIG.supabaseUrl}/rest/v1/portfolio_items`, {
+            method: 'POST',
+            headers: getSupabaseHeaders({ Prefer: 'resolution=merge-duplicates' }),
+            body: JSON.stringify(item)
+          });
+        } catch (err) {
+          console.error('Supabase upsert failed:', err);
+        }
+      }
+    }
+
+    async function deleteItemFromStorage(itemId) {
+      portfolioItems = portfolioItems.filter(p => p.id !== itemId);
+      localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(portfolioItems));
+
+      if (isSupabaseConfigured()) {
+        try {
+          await fetch(`${ADMIN_CONFIG.supabaseUrl}/rest/v1/portfolio_items?id=eq.${encodeURIComponent(itemId)}`, {
+            method: 'DELETE',
+            headers: getSupabaseHeaders()
+          });
+        } catch (err) {
+          console.error('Supabase delete failed:', err);
+        }
+      }
+    }
+
+    async function syncAllItemsToSupabase(items) {
+      if (!isSupabaseConfigured()) return;
+      try {
+        await fetch(`${ADMIN_CONFIG.supabaseUrl}/rest/v1/portfolio_items`, {
+          method: 'POST',
+          headers: getSupabaseHeaders({ Prefer: 'resolution=merge-duplicates' }),
+          body: JSON.stringify(items)
+        });
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 6. DESKTOP SCATTERED ARTWORK ICONS & VISUAL DRAG-AND-DROP
+    // =========================================================================
+    function renderDesktopIcons() {
+      const container = document.getElementById('desktopIconsLayer');
+      if (!container) return;
+      container.innerHTML = '';
+
+      portfolioItems.forEach(item => {
+        const iconEl = document.createElement('div');
+        iconEl.className = 'desktop-icon';
+        iconEl.style.left = `${Number(item.x) || 10}%`;
+        iconEl.style.top = `${Number(item.y) || 10}%`;
+        iconEl.dataset.id = item.id;
+
+        const safeCover = escapeHTML(sanitizeSafeUrl(item.cover_url, 'https://placehold.co/200x200/18181B/FFFFFF?text=ART'));
+        const safeLabel = escapeHTML(item.label || 'UNTITLED');
+        const safeId = escapeHTML(item.id);
+        const videoBadge = item.media_type === 'video'
+          ? `<span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-black/75 text-white text-[8px] flex items-center justify-center backdrop-blur-sm">▶</span>`
+          : '';
+
+        iconEl.innerHTML = `
+          <div class="art-thumb">
+            <img src="${safeCover}" alt="${safeLabel}" class="w-full h-full object-cover pointer-events-none" onerror="this.src='https://placehold.co/200x200/18181B/FFFFFF?text=ART'" />
+            ${videoBadge}
+            <button
+              type="button"
+              data-edit-id="${safeId}"
+              class="admin-edit-pill absolute top-0.5 right-0.5 bg-[#E85D2A] text-white text-[8px] font-bold px-1.5 py-0.5 rounded shadow"
+              title="Edit or Delete Item"
+            >EDIT</button>
+          </div>
+          <span class="icon-label">${safeLabel}</span>
+        `;
+
+        const editBtn = iconEl.querySelector('[data-edit-id]');
+        if (editBtn) {
+          editBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openAdminItemModal(item.id);
+          });
+        }
+
+        enableIconDragAndClick(iconEl, item);
+        container.appendChild(iconEl);
+      });
+    }
+
+    function enableIconDragAndClick(iconEl, item) {
+      let isDragging = false;
+      let moved = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeftPx = 0;
+      let origTopPx = 0;
+
+      const beginDrag = (clientX, clientY, target) => {
+        if (target.closest('.admin-edit-pill')) return;
+        deselectIcons();
+        iconEl.classList.add('selected');
+        playOSSound('click');
+
+        isDragging = true;
+        moved = false;
+        startX = clientX;
+        startY = clientY;
+        const rect = iconEl.getBoundingClientRect();
+        const parentRect = iconEl.parentElement.getBoundingClientRect();
+        origLeftPx = rect.left - parentRect.left;
+        origTopPx = rect.top - parentRect.top;
+        iconEl.classList.add('dragging-icon');
+      };
+
+      const updateDrag = (clientX, clientY) => {
+        if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+
+        const pRect = iconEl.parentElement.getBoundingClientRect();
+        const newLeft = Math.max(8, Math.min(pRect.width - 110, origLeftPx + dx));
+        const newTop = Math.max(8, Math.min(pRect.height - 96, origTopPx + dy));
+
+        iconEl.style.left = `${(newLeft / pRect.width) * 100}%`;
+        iconEl.style.top = `${(newTop / pRect.height) * 100}%`;
+      };
+
+      const endDrag = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        iconEl.classList.remove('dragging-icon');
+
+        if (moved) {
+          const targetItem = portfolioItems.find(p => p.id === item.id);
+          if (targetItem) {
+            targetItem.x = parseFloat(parseFloat(iconEl.style.left).toFixed(2));
+            targetItem.y = parseFloat(parseFloat(iconEl.style.top).toFixed(2));
+            localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(portfolioItems));
+          }
+        } else {
+          openProjectWindow(item.id);
+        }
+      };
+
+      iconEl.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        e.stopPropagation();
+        beginDrag(e.clientX, e.clientY, e.target);
+        const onMouseMove = (me) => updateDrag(me.clientX, me.clientY);
+        const onMouseUp = () => {
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+          endDrag();
+        };
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+      });
+
+      iconEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        e.stopPropagation();
+        const t = e.touches[0];
+        beginDrag(t.clientX, t.clientY, e.target);
+      }, { passive: true });
+
+      iconEl.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        updateDrag(t.clientX, t.clientY);
+      }, { passive: true });
+
+      iconEl.addEventListener('touchend', () => endDrag());
+    }
+
+    function arrangeIconsNeatly() {
+      const cols = Math.max(2, Math.min(5, Math.ceil(Math.sqrt(portfolioItems.length))));
+      portfolioItems.forEach((item, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        item.x = 12 + col * 16;
+        item.y = 12 + row * 19;
+      });
+      localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(portfolioItems));
+      renderDesktopIcons();
+      playOSSound('pop');
+      showToast('⊞ Desktop icons arranged cleanly');
+    }
+
+    function deselectIcons(e) {
+      if (e && e.target.closest('.desktop-icon')) return;
+      document.querySelectorAll('.desktop-icon.selected').forEach(el => el.classList.remove('selected'));
+    }
+
+    // =========================================================================
+    // 7. VIDEO & HIGH-RES ARTWORK RENDERER
+    // =========================================================================
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : '';
+    }
+
+    function extractVimeoId(url) {
+      if (!url) return '';
+      const match = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      return match ? match[1] : '';
+    }
+
+    function buildMediaViewerHTML(item) {
+      const safeMediaUrl = sanitizeSafeUrl(item.media_url, '');
+      const safeCoverUrl = sanitizeSafeUrl(item.cover_url, 'https://placehold.co/800x600/18181B/FFFFFF?text=MEDIA');
+      const safeTitle = escapeHTML(item.title || 'Preview');
+
+      if (item.media_type === 'artwork') {
+        return `
+          <div class="w-full bg-[#0E0F12] flex items-center justify-center overflow-hidden border-b border-black/10">
+            <img
+              src="${escapeHTML(safeMediaUrl || safeCoverUrl)}"
+              alt="${safeTitle}"
+              class="max-h-[430px] w-auto object-contain block"
+              onerror="this.src='https://placehold.co/800x600/18181B/FFFFFF?text=ARTWORK+PREVIEW'"
+            />
+          </div>
+        `;
+      }
+
+      const isVertical = item.aspect === '9:16';
+      const frameClass = isVertical
+        ? 'w-full max-w-[270px] mx-auto aspect-[9/16] rounded-lg overflow-hidden shadow-xl bg-black my-3'
+        : 'w-full aspect-video bg-black overflow-hidden';
+
+      const ytId = extractYouTubeId(safeMediaUrl);
+      const vimeoId = extractVimeoId(safeMediaUrl);
+
+      if (ytId) {
+        return `
+          <div class="w-full bg-[#0B0C0E] flex items-center justify-center border-b border-black/10">
+            <div class="${frameClass}">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1"
+                title="${safeTitle}"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        `;
+      }
+
+      if (vimeoId) {
+        return `
+          <div class="w-full bg-[#0B0C0E] flex items-center justify-center border-b border-black/10">
+            <div class="${frameClass}">
+              <iframe
+                class="w-full h-full"
+                src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}?title=0&byline=0&portrait=0"
+                title="${safeTitle}"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        `;
+      }
+
+      if (safeMediaUrl) {
+        return `
+          <div class="w-full bg-[#0B0C0E] flex items-center justify-center border-b border-black/10">
+            <div class="${frameClass}">
+              <video
+                class="w-full h-full object-contain"
+                src="${escapeHTML(safeMediaUrl)}"
+                poster="${escapeHTML(safeCoverUrl)}"
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="w-full aspect-video bg-[#111216] relative overflow-hidden flex items-center justify-center">
+          <img src="${escapeHTML(safeCoverUrl)}" class="w-full h-full object-cover opacity-80" alt="${safeTitle}" />
+          <div class="reel-scanline absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-white/10 to-transparent pointer-events-none"></div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. MACOS WINDOW ENGINE ("Information about: PROJECT")
+    // =========================================================================
+    function createOSWindow({ id, title, width = 580, height = 470, top = 74, left = 135, contentHTML, headerExtraHTML = '' }) {
+      const layer = document.getElementById('windowsLayer');
+      if (!layer) return;
+
+      if (openWindowsMap[id]) {
+        const existing = openWindowsMap[id];
+        existing.classList.remove('minimized', 'closing');
+        bringToFront(existing);
+        playOSSound('pop');
+        return;
+      }
+
+      const win = document.createElement('div');
+      win.className = 'os-window pointer-events-auto';
+      win.id = `win-${id}`;
+      win.style.width = `${Math.min(width, window.innerWidth - 36)}px`;
+      win.style.height = `${Math.min(height, window.innerHeight - 105)}px`;
+      win.style.top = `${top}px`;
+      win.style.left = `${left}px`;
+      win.style.zIndex = ++highestZIndex;
+
+      win.innerHTML = `
+        <div class="window-titlebar">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button class="traffic-btn traffic-close" title="Close"></button>
+            <button class="traffic-btn traffic-min" title="Minimize"></button>
+            <button class="traffic-btn traffic-max" title="Zoom"></button>
+          </div>
+          <div class="flex-1 text-center text-[11px] font-medium truncate opacity-85">
+            ${title}
+          </div>
+          <div class="shrink-0 flex items-center gap-1.5">
+            ${headerExtraHTML}
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto window-scroll">
+          ${contentHTML}
+        </div>
+      `;
+
+      win.querySelector('.traffic-close').addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeWindow(id);
+      });
+      win.querySelector('.traffic-min').addEventListener('click', (e) => {
+        e.stopPropagation();
+        win.classList.add('minimized');
+        playOSSound('close');
+      });
+      win.querySelector('.traffic-max').addEventListener('click', (e) => {
+        e.stopPropagation();
+        win.classList.toggle('maximized');
+        playOSSound('pop');
+      });
+
+      win.addEventListener('mousedown', () => bringToFront(win));
+
+      // Drag titlebar
+      const titlebar = win.querySelector('.window-titlebar');
+      const startWinDrag = (clientX, clientY) => {
+        win.classList.add('dragging');
+        const startX = clientX;
+        const startY = clientY;
+        const rect = win.getBoundingClientRect();
+        const origLeft = rect.left;
+        const origTop = rect.top;
+
+        const moveWin = (cx, cy) => {
+          const nextLeft = Math.max(8, Math.min(window.innerWidth - rect.width - 8, origLeft + (cx - startX)));
+          const nextTop = Math.max(30, Math.min(window.innerHeight - 60, origTop + (cy - startY)));
+          win.style.left = `${nextLeft}px`;
+          win.style.top = `${nextTop}px`;
+        };
+        return moveWin;
+      };
+
+      titlebar.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.traffic-btn') || win.classList.contains('maximized')) return;
+        e.preventDefault();
+        const moveWin = startWinDrag(e.clientX, e.clientY);
+        const onMove = (me) => moveWin(me.clientX, me.clientY);
+        const onUp = () => {
+          win.classList.remove('dragging');
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+
+      titlebar.addEventListener('touchstart', (e) => {
+        if (e.target.closest('.traffic-btn') || win.classList.contains('maximized') || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const moveWin = startWinDrag(t.clientX, t.clientY);
+        const onTouchMove = (te) => {
+          if (te.touches.length === 1) moveWin(te.touches[0].clientX, te.touches[0].clientY);
+        };
+        const onTouchEnd = () => {
+          win.classList.remove('dragging');
+          window.removeEventListener('touchmove', onTouchMove);
+          window.removeEventListener('touchend', onTouchEnd);
+        };
+        window.addEventListener('touchmove', onTouchMove, { passive: true });
+        window.addEventListener('touchend', onTouchEnd);
+      }, { passive: true });
+
+      layer.appendChild(win);
+      openWindowsMap[id] = win;
+      playOSSound('pop');
+    }
+
+    function openProjectWindow(projectId) {
+      const item = portfolioItems.find(p => p.id === projectId);
+      if (!item) return;
+
+      const offset = (Object.keys(openWindowsMap).length % 5) * 24;
+      const safeLabel = escapeHTML(item.label || 'PROJECT');
+      const safeTitle = escapeHTML(item.title || item.label);
+      const safeClient = escapeHTML(item.client || '');
+      const safeDuration = escapeHTML(item.duration || '');
+      const safeSummary = escapeHTML(item.summary || '');
+      const safeId = escapeHTML(item.id);
+      const softwareList = Array.isArray(item.software)
+        ? item.software
+        : String(item.software || '').split(',').map(s => s.trim()).filter(Boolean);
+
+      const contentHTML = `
+        <div>
+          ${buildMediaViewerHTML(item)}
+          <div class="p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold tracking-tight">${safeTitle}</h3>
+              <span class="font-mono-code text-[10px] opacity-65">${safeClient} • ${safeDuration}</span>
+            </div>
+            <p class="text-xs leading-relaxed opacity-85">${safeSummary}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10">
+              <div class="flex flex-wrap gap-1.5">
+                ${softwareList.map(s => `<span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-black/5 border border-black/10">${escapeHTML(s)}</span>`).join('')}
+              </div>
+              <button onclick="openWindow('rates')" class="text-[11px] font-semibold text-[#2563EB] hover:underline">
+                Inquire Similar Project →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const editBtnHTML = `<button type="button" data-win-edit="${safeId}" class="admin-edit-pill bg-[#2563EB] text-white text-[9px] font-bold px-2 py-0.5 rounded">Edit Item</button>`;
+
+      createOSWindow({
+        id: `proj-${item.id}`,
+        title: `Information about: ${safeLabel}`,
+        width: item.aspect === '9:16' ? 430 : 590,
+        height: item.aspect === '9:16' ? 560 : 495,
+        top: 66 + offset,
+        left: 115 + offset,
+        contentHTML,
+        headerExtraHTML: editBtnHTML
+      });
+
+      const winEl = document.getElementById(`win-proj-${item.id}`);
+      const winEditBtn = winEl?.querySelector('[data-win-edit]');
+      if (winEditBtn) {
+        winEditBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openAdminItemModal(item.id);
+        });
+      }
+    }
+
+    function openSoftwareFilter(toolCode, toolFullName) {
+      const filtered = portfolioItems.filter(p => p.tool === toolCode);
+      const list = filtered.length > 0 ? filtered : portfolioItems;
+      renderFinderGridWindow(`tool-${toolCode}`, `${toolFullName} (${list.length} Items)`, list);
+    }
+
+    function openCategoryWindow() {
+      renderFinderGridWindow('all-works', `All Selected Works (${portfolioItems.length} Items)`, portfolioItems);
+    }
+
+    function renderFinderGridWindow(winId, windowTitle, items) {
+      const contentHTML = `
+        <div class="p-4 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+          ${items.map(item => `
+            <button data-open-proj="${escapeHTML(item.id)}" class="glass-card rounded-lg p-2.5 text-left hover:scale-[1.02] transition group">
+              <div class="w-full aspect-square rounded overflow-hidden mb-2 bg-black/10 relative">
+                <img src="${escapeHTML(sanitizeSafeUrl(item.cover_url))}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" alt="${escapeHTML(item.label)}" />
+                ${item.media_type === 'video' ? `<span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded font-mono-code">▶ VIDEO</span>` : ''}
+              </div>
+              <div class="text-[11px] font-bold uppercase truncate">${escapeHTML(item.label)}</div>
+              <div class="font-mono-code text-[10px] opacity-65 truncate">${escapeHTML(item.client)}</div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      createOSWindow({
+        id: winId,
+        title: windowTitle,
+        width: 580,
+        height: 450,
+        top: 84,
+        left: 190,
+        contentHTML
+      });
+
+      const winEl = document.getElementById(`win-${winId}`);
+      winEl?.querySelectorAll('[data-open-proj]').forEach(btn => {
+        btn.addEventListener('click', () => openProjectWindow(btn.dataset.openProj));
+      });
+    }
+
+    function openWindow(type) {
+      if (type === 'about') {
+        createOSWindow({
+          id: 'about',
+          title: 'Notes — About_Sankalp_Singh.txt',
+          width: 500,
+          height: 440,
+          top: 90,
+          left: 240,
+          contentHTML: `
+            <div class="p-5 space-y-4">
+              <div class="flex items-center gap-3.5 pb-3 border-b border-black/10">
+                <div class="w-12 h-12 rounded-xl bg-[#141518] text-white flex items-center justify-center font-bold text-base">SS</div>
+                <div>
+                  <h2 class="text-base font-bold">Sankalp Singh (Jordan)</h2>
+                  <p class="text-xs opacity-70">Video Editor • Motion &amp; Visual Designer • Web Builder</p>
+                </div>
+              </div>
+              <p class="text-xs leading-relaxed opacity-85">
+                I partner with hospitality brands, music artists, founders, and creators to craft high-retention video edits, tactile risograph posters, and interactive web experiences.
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="glass-card p-3 rounded-lg">
+                  <div class="font-mono-code text-[10px] opacity-60 uppercase mb-1">Edit &amp; Motion</div>
+                  <div class="font-semibold">Premiere Pro, After Effects</div>
+                </div>
+                <div class="glass-card p-3 rounded-lg">
+                  <div class="font-mono-code text-[10px] opacity-60 uppercase mb-1">Camera &amp; Design</div>
+                  <div class="font-semibold">Canon M50, Affinity, Wix Studio</div>
+                </div>
+              </div>
+            </div>
+          `
+        });
+      } else if (type === 'rates') {
+        createOSWindow({
+          id: 'rates',
+          title: 'Mail — New Project Brief & Rates',
+          width: 490,
+          height: 470,
+          top: 86,
+          left: 270,
+          contentHTML: `
+            <div class="p-5 space-y-4">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="glass-card p-2.5 rounded-lg">
+                  <div class="font-mono-code text-[9px] opacity-60">REELS</div>
+                  <div class="font-bold text-xs mt-0.5">48h Turnaround</div>
+                </div>
+                <div class="glass-card p-2.5 rounded-lg">
+                  <div class="font-mono-code text-[9px] opacity-60">BRAND FILM</div>
+                  <div class="font-bold text-xs mt-0.5">Cut + Grade</div>
+                </div>
+                <div class="glass-card p-2.5 rounded-lg">
+                  <div class="font-mono-code text-[9px] opacity-60">WEB + ART</div>
+                  <div class="font-bold text-xs mt-0.5">Full Identity</div>
+                </div>
+              </div>
+              <form onsubmit="handleInquirySubmit(event)" class="space-y-2.5 text-xs">
+                <input type="text" id="clientName" required placeholder="Your Name / Brand" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/85 text-[#141518]" />
+                <input type="email" id="clientEmail" required placeholder="Email Address" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/85 text-[#141518]" />
+                <textarea id="clientNotes" rows="3" required placeholder="Tell me about your video edit, artwork, or website..." class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/85 text-[#141518]"></textarea>
+                <button type="submit" class="w-full bg-[#141518] text-white font-semibold py-2.5 rounded-lg hover:bg-[#E85D2A] transition">
+                  Send Project Brief →
+                </button>
+                <div id="inquiryFeedback" class="hidden text-center text-emerald-600 font-semibold text-xs pt-1">
+                  ✓ Brief ready! Opening mail client...
+                </div>
+              </form>
+            </div>
+          `
+        });
+      }
+    }
+
+    function bringToFront(winEl) {
+      winEl.style.zIndex = ++highestZIndex;
+    }
+
+    function closeWindow(id) {
+      const win = openWindowsMap[id];
+      if (!win || win.classList.contains('closing')) return;
+      win.classList.add('closing');
+      playOSSound('close');
+      setTimeout(() => {
+        if (win.parentNode) win.remove();
+        delete openWindowsMap[id];
+      }, 145);
+    }
+
+    function closeAllWindows() {
+      const ids = Object.keys(openWindowsMap);
+      if (ids.length === 0) return;
+      ids.forEach(id => closeWindow(id));
+    }
+
+    function resetAllWindows() {
+      closeAllWindows();
+      setTimeout(() => openProjectWindow('showreel-2026'), 160);
+    }
+
+    // =========================================================================
+    // 9. ADMIN CMS AUTHENTICATION (SHA-256 + BRUTE-FORCE COOLDOWN)
+    // =========================================================================
+    function triggerAdminAuth() {
+      if (isAdminMode) {
+        document.getElementById('adminControlBar').classList.remove('hidden');
+        showToast('Admin CMS is already unlocked');
+        return;
+      }
+      const modal = document.getElementById('adminAuthModal');
+      const input = document.getElementById('adminPassInput');
+      const errEl = document.getElementById('adminAuthError');
+      if (errEl) errEl.classList.add('hidden');
+      if (input) input.value = '';
+      modal.classList.remove('hidden');
+      playOSSound('pop');
+      setTimeout(() => input && input.focus(), 60);
+    }
+
+    async function verifyAdminPassphrase(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('adminAuthError');
+
+      if (Date.now() < loginLockoutUntil) {
+        const secs = Math.ceil((loginLockoutUntil - Date.now()) / 1000);
+        if (errEl) {
+          errEl.textContent = `Too many attempts. Wait ${secs}s before retrying.`;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const rawPass = document.getElementById('adminPassInput').value;
+      const enteredHash = await sha256Hex(rawPass);
+      const savedHash = localStorage.getItem(LOCAL_STORAGE_PASS_HASH_KEY);
+      const defaultFallbackHash = await sha256Hex('jordan2026');
+      const validHashes = [ADMIN_CONFIG.adminPasswordHash];
+      if (savedHash) {
+        validHashes.push(savedHash);
+      } else {
+        validHashes.push(defaultFallbackHash);
+      }
+
+      if (validHashes.includes(enteredHash)) {
+        failedLoginAttempts = 0;
+        localStorage.removeItem(LOCAL_STORAGE_LOCKOUT_KEY);
+        isAdminMode = true;
+        document.body.classList.add('admin-active');
+        const stickyEdit = document.getElementById('stickyNoteEditable');
+        if (stickyEdit) {
+          stickyEdit.contentEditable = 'true';
+          stickyEdit.oninput = saveStickyNoteState;
+        }
+        document.getElementById('adminControlBar').classList.remove('hidden');
+        closeModalById('adminAuthModal');
+        playOSSound('pop');
+        showToast('✓ Admin CMS Unlocked — Drag icons or click EDIT');
+      } else {
+        failedLoginAttempts++;
+        if (failedLoginAttempts >= 5) {
+          loginLockoutUntil = Date.now() + 30000;
+          localStorage.setItem(LOCAL_STORAGE_LOCKOUT_KEY, String(loginLockoutUntil));
+          failedLoginAttempts = 0;
+        }
+        if (errEl) {
+          errEl.textContent = 'Incorrect passphrase. Try again.';
+          errEl.classList.remove('hidden');
+        }
+        playOSSound('close');
+      }
+    }
+
+    async function updatePrivateAdminPassword() {
+      const input = document.getElementById('newAdminPassInput');
+      const newPass = input ? input.value.trim() : '';
+      if (newPass.length < 4) {
+        showToast('⚠ Passphrase must be at least 4 characters');
+        return;
+      }
+      const newHash = await sha256Hex(newPass);
+      localStorage.setItem(LOCAL_STORAGE_PASS_HASH_KEY, newHash);
+      ADMIN_CONFIG.adminPasswordHash = newHash;
+      if (input) input.value = '';
+
+      const hashBox = document.getElementById('generatedHashBox');
+      const hashOut = document.getElementById('generatedHashOutput');
+      if (hashBox && hashOut) {
+        hashOut.value = newHash;
+        hashBox.classList.remove('hidden');
+      }
+      playOSSound('pop');
+      showToast('✓ Private SHA-256 Passphrase Updated');
+    }
+
+    function copyGeneratedHash() {
+      const hashOut = document.getElementById('generatedHashOutput');
+      if (!hashOut) return;
+      hashOut.select();
+      document.execCommand('copy');
+      showToast('✓ SHA-256 hash copied to clipboard');
+    }
+
+    function exitAdminMode() {
+      isAdminMode = false;
+      document.body.classList.remove('admin-active');
+      const stickyEdit = document.getElementById('stickyNoteEditable');
+      if (stickyEdit) stickyEdit.contentEditable = 'false';
+      document.getElementById('adminControlBar').classList.add('hidden');
+      playOSSound('close');
+      showToast('Exited Admin CMS Mode');
+    }
+
+    function closeModalById(modalId, event) {
+      if (event && event.target.id !== modalId) return;
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('adminToast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 10. ADMIN ITEM CRUD & CLOUDINARY DIRECT UPLOAD
+    // =========================================================================
+    function setAdminMediaType(type) {
+      document.getElementById('itemMediaType').value = type;
+      const btnArt = document.getElementById('typeBtnArtwork');
+      const btnVid = document.getElementById('typeBtnVideo');
+      const aspectRow = document.getElementById('videoAspectRow');
+
+      if (type === 'video') {
+        btnVid.className = 'py-2 px-3 rounded-lg font-semibold border border-black/15 bg-[#141518] text-white transition';
+        btnArt.className = 'py-2 px-3 rounded-lg font-semibold border border-black/15 bg-white/80 text-[#141518] transition';
+        aspectRow.classList.remove('hidden');
+      } else {
+        btnArt.className = 'py-2 px-3 rounded-lg font-semibold border border-black/15 bg-[#141518] text-white transition';
+        btnVid.className = 'py-2 px-3 rounded-lg font-semibold border border-black/15 bg-white/80 text-[#141518] transition';
+        aspectRow.classList.add('hidden');
+      }
+    }
+
+    function openAdminItemModal(editId = null) {
+      const modal = document.getElementById('adminItemModal');
+      const titleEl = document.getElementById('adminItemModalTitle');
+      const deleteBtn = document.getElementById('deleteItemBtn');
+      document.getElementById('uploadProgressWrap').classList.add('hidden');
+
+      if (editId) {
+        const item = portfolioItems.find(p => p.id === editId);
+        if (!item) return;
+        titleEl.textContent = `Edit Project: ${item.label}`;
+        document.getElementById('editItemId').value = item.id;
+        setAdminMediaType(item.media_type || 'artwork');
+        document.getElementById('itemMediaUrl').value = item.media_url || '';
+        document.getElementById('itemCoverUrl').value = item.cover_url || '';
+        document.getElementById('itemAspect').value = item.aspect || '16:9';
+        document.getElementById('itemDuration').value = item.duration || '00:45 • 24 FPS';
+        document.getElementById('itemLabel').value = item.label || '';
+        document.getElementById('itemTool').value = item.tool || 'Pr';
+        document.getElementById('itemTitle').value = item.title || '';
+        document.getElementById('itemClient').value = item.client || '';
+        document.getElementById('itemSoftware').value = Array.isArray(item.software) ? item.software.join(', ') : (item.software || '');
+        document.getElementById('itemSummary').value = item.summary || '';
+        deleteBtn.classList.remove('hidden');
+      } else {
+        titleEl.textContent = 'Upload New Artwork or Video Reel';
+        document.getElementById('editItemId').value = '';
+        document.getElementById('adminItemForm').reset();
+        setAdminMediaType('artwork');
+        deleteBtn.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function handleCloudinaryFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      processSelectedUploadFile(file);
+    }
+
+    function processSelectedUploadFile(file) {
+      const isAllowedMime = file.type.startsWith('image/') || file.type.startsWith('video/');
+      const maxBytes = 100 * 1024 * 1024;
+      if (!isAllowedMime) {
+        showToast('⚠ Only image or video files are allowed');
+        return;
+      }
+      if (file.size > maxBytes) {
+        showToast('⚠ File exceeds 100MB Cloudinary upload limit');
+        return;
+      }
+
+      uploadFileToCloudinary(file, (secureUrl, resourceType) => {
+        document.getElementById('itemMediaUrl').value = secureUrl;
+        if (resourceType === 'video') {
+          setAdminMediaType('video');
+          const thumbUrl = secureUrl.replace(/\.[^/.]+$/, '.jpg');
+          document.getElementById('itemCoverUrl').value = thumbUrl;
+        } else {
+          setAdminMediaType('artwork');
+          document.getElementById('itemCoverUrl').value = secureUrl;
+        }
+        if (!document.getElementById('itemLabel').value) {
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ').toUpperCase().slice(0, 18);
+          document.getElementById('itemLabel').value = cleanName;
+          document.getElementById('itemTitle').value = cleanName;
+        }
+      });
+    }
+
+    function initCloudinaryDropZone() {
+      const zone = document.getElementById('cloudinaryDropZone');
+      if (!zone) return;
+      ['dragenter', 'dragover'].forEach(evtName => {
+        zone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          zone.classList.add('border-[#2563EB]', 'bg-blue-500/10');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evtName => {
+        zone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          zone.classList.remove('border-[#2563EB]', 'bg-blue-500/10');
+        });
+      });
+      zone.addEventListener('drop', (e) => {
+        const file = e.dataTransfer?.files?.[0];
+        if (file) processSelectedUploadFile(file);
+      });
+    }
+
+    function uploadFileToCloudinary(file, onSuccess) {
+      if (!isCloudinaryConfigured()) {
+        showToast('⚠ Configure Cloudinary Cloud Name & Unsigned Preset first');
+        return;
+      }
+
+      const progressWrap = document.getElementById('uploadProgressWrap');
+      const progressBar = document.getElementById('uploadProgressBar');
+      const statusText = document.getElementById('uploadStatusText');
+
+      progressWrap.classList.remove('hidden');
+      progressBar.style.width = '10%';
+      statusText.textContent = `Uploading ${file.name} to Cloudinary...`;
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', ADMIN_CONFIG.cloudinaryUploadPreset);
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `https://api.cloudinary.com/v1_1/${ADMIN_CONFIG.cloudinaryCloudName}/auto/upload`);
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          progressBar.style.width = `${pct}%`;
+          statusText.textContent = `Uploading... ${pct}%`;
+        }
+      };
+
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          const resp = JSON.parse(xhr.responseText);
+          progressBar.style.width = '100%';
+          statusText.textContent = '✓ Uploaded to Cloudinary CDN!';
+          onSuccess(resp.secure_url, resp.resource_type);
+        } else {
+          statusText.textContent = '✕ Upload failed. Check Unsigned Preset settings.';
+        }
+      };
+
+      xhr.onerror = () => {
+        statusText.textContent = '✕ Network error during Cloudinary upload.';
+      };
+
+      xhr.send(formData);
+    }
+
+    async function saveAdminPortfolioItem(event) {
+      event.preventDefault();
+      const existingId = document.getElementById('editItemId').value;
+      const existingItem = existingId ? portfolioItems.find(p => p.id === existingId) : null;
+
+      const mediaType = document.getElementById('itemMediaType').value;
+      const label = document.getElementById('itemLabel').value.trim().toUpperCase();
+      const rawMediaUrl = document.getElementById('itemMediaUrl').value.trim();
+      const rawCoverUrl = document.getElementById('itemCoverUrl').value.trim();
+      const safeMediaUrl = sanitizeSafeUrl(rawMediaUrl);
+      const safeCoverUrl = sanitizeSafeUrl(rawCoverUrl);
+
+      if (!safeMediaUrl || !safeCoverUrl) {
+        showToast('⚠ Only valid http/https URLs are permitted');
+        return;
+      }
+
+      const itemObj = {
+        id: existingId || `item-${Date.now()}`,
+        label,
+        title: document.getElementById('itemTitle').value.trim() || label,
+        media_type: mediaType,
+        tool: document.getElementById('itemTool').value,
+        category: mediaType === 'video' ? 'Video Edit' : 'Artwork & Design',
+        client: document.getElementById('itemClient').value.trim() || 'Selected Work • 2026',
+        aspect: mediaType === 'video' ? document.getElementById('itemAspect').value : '1:1',
+        duration: mediaType === 'video' ? document.getElementById('itemDuration').value.trim() : 'ARTWORK • HI-RES',
+        media_url: safeMediaUrl,
+        cover_url: safeCoverUrl,
+        x: existingItem ? existingItem.x : (18 + Math.round(Math.random() * 52)),
+        y: existingItem ? existingItem.y : (16 + Math.round(Math.random() * 48)),
+        software: document.getElementById('itemSoftware').value.split(',').map(s => s.trim()).filter(Boolean),
+        summary: document.getElementById('itemSummary').value.trim()
+      };
+
+      await upsertItemToStorage(itemObj);
+      renderDesktopIcons();
+      renderMobileGrid();
+      closeModalById('adminItemModal');
+
+      if (openWindowsMap[`proj-${itemObj.id}`]) {
+        closeWindow(`proj-${itemObj.id}`);
+        setTimeout(() => openProjectWindow(itemObj.id), 165);
+      }
+
+      showToast(`✓ "${itemObj.label}" published to desktop!`);
+    }
+
+    async function deleteCurrentAdminItem() {
+      const existingId = document.getElementById('editItemId').value;
+      if (!existingId) return;
+
+      await deleteItemFromStorage(existingId);
+      if (openWindowsMap[`proj-${existingId}`]) {
+        closeWindow(`proj-${existingId}`);
+      }
+      renderDesktopIcons();
+      renderMobileGrid();
+      closeModalById('adminItemModal');
+      showToast('Item removed from desktop');
+    }
+
+    async function saveDesktopLayoutPositions() {
+      const btn = document.getElementById('savePositionsBtn');
+      if (btn) btn.textContent = 'Saving...';
+
+      localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(portfolioItems));
+      if (isSupabaseConfigured()) {
+        await syncAllItemsToSupabase(portfolioItems);
+      }
+
+      if (btn) btn.textContent = 'Save Icon Positions';
+      showToast('✓ Desktop icon positions saved!');
+    }
+
+    // =========================================================================
+    // 11. WALLPAPER & CLOUD SETTINGS HANDLERS
+    // =========================================================================
+    function openAdminSettingsModal() {
+      const currentImg = document.getElementById('wallpaperPortraitImg');
+      document.getElementById('settingsWallpaperUrl').value = currentImg ? currentImg.src : '';
+      document.getElementById('generatedHashBox').classList.add('hidden');
+
+      const statusEl = document.getElementById('cloudConfigStatusText');
+      statusEl.innerHTML = `
+        • Cloudinary CDN: <strong class="text-emerald-600">Connected (${escapeHTML(ADMIN_CONFIG.cloudinaryCloudName)})</strong><br/>
+        • Supabase Sync: ${isSupabaseConfigured() ? '<strong class="text-emerald-600">Connected (Global Live Sync)</strong>' : '<strong class="text-amber-600">Local Browser Mode</strong>'}
+      `;
+
+      document.getElementById('adminSettingsModal').classList.remove('hidden');
+    }
+
+    function uploadWallpaperToCloudinary(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('⚠ Please upload a valid image file for wallpaper');
+        return;
+      }
+      uploadFileToCloudinary(file, (secureUrl) => {
+        document.getElementById('settingsWallpaperUrl').value = secureUrl;
+        showToast('✓ Wallpaper photo uploaded — click Apply & Save');
+      });
+    }
+
+    async function saveCustomWallpaper() {
+      const rawUrl = document.getElementById('settingsWallpaperUrl').value.trim();
+      const safeUrl = sanitizeSafeUrl(rawUrl);
+      if (!safeUrl) {
+        showToast('⚠ Please enter a valid http/https image URL');
+        return;
+      }
+
+      const img = document.getElementById('wallpaperPortraitImg');
+      if (img) img.src = safeUrl;
+
+      localStorage.setItem(LOCAL_STORAGE_SETTINGS_KEY, JSON.stringify({ wallpaperUrl: safeUrl }));
+
+      if (isSupabaseConfigured()) {
+        try {
+          await fetch(`${ADMIN_CONFIG.supabaseUrl}/rest/v1/site_settings`, {
+            method: 'POST',
+            headers: getSupabaseHeaders({ Prefer: 'resolution=merge-duplicates' }),
+            body: JSON.stringify({ id: 'main', wallpaper_url: safeUrl })
+          });
+        } catch (e) {}
+      }
+
+      closeModalById('adminSettingsModal');
+      showToast('✓ Blurred studio wallpaper updated!');
+    }
+
+    async function resetToSeedDefaults() {
+      portfolioItems = [...SEED_PROJECTS];
+      localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(portfolioItems));
+      if (isSupabaseConfigured()) {
+        await syncAllItemsToSupabase(portfolioItems);
+      }
+      renderDesktopIcons();
+      renderMobileGrid();
+      closeModalById('adminSettingsModal');
+      showToast('✓ Default portfolio items restored');
+    }
+
+    // =========================================================================
+    // 12. MOBILE FALLBACK RENDERER
+    // =========================================================================
+    function renderMobileGrid() {
+      const grid = document.getElementById('mobileArtworkGrid');
+      if (!grid) return;
+
+      grid.innerHTML = portfolioItems.map(item => `
+        <button data-mobile-proj="${escapeHTML(item.id)}" class="flex flex-col items-center gap-1.5 group">
+          <div class="w-full aspect-square rounded-lg overflow-hidden shadow-md border border-white/40 bg-black/20 relative">
+            <img src="${escapeHTML(sanitizeSafeUrl(item.cover_url))}" class="w-full h-full object-cover" alt="${escapeHTML(item.label)}" />
+            ${item.media_type === 'video' ? `<span class="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-black/75 text-white text-[8px] flex items-center justify-center">▶</span>` : ''}
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wide text-center leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)] line-clamp-2">
+            ${escapeHTML(item.label)}
+          </span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('[data-mobile-proj]').forEach(btn => {
+        btn.addEventListener('click', () => openMobileProject(btn.dataset.mobileProj));
+      });
+    }
+
+    function openMobileProject(projectId) {
+      const item = portfolioItems.find(p => p.id === projectId);
+      if (!item) return;
+
+      const softwareList = Array.isArray(item.software)
+        ? item.software
+        : String(item.software || '').split(',').map(s => s.trim()).filter(Boolean);
+
+      document.getElementById('mobileSheetTitle').textContent = `Information about: ${item.label}`;
+      document.getElementById('mobileSheetBody').innerHTML = `
+        <div class="space-y-3">
+          ${buildMediaViewerHTML(item)}
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">${escapeHTML(item.title)}</h3>
+            <span class="font-mono-code text-[10px] opacity-65">${escapeHTML(item.client)}</span>
+          </div>
+          <p class="text-xs leading-relaxed opacity-85">${escapeHTML(item.summary)}</p>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-black/10">
+            ${softwareList.map(s => `<span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-black/5 border border-black/10">${escapeHTML(s)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('mobileSheetBackdrop').classList.remove('hidden');
+    }
+
+    function openMobileUtility(type) {
+      document.getElementById('mobileSheetTitle').textContent = type === 'rates' ? 'Rates & Project Brief' : 'About Sankalp';
+      document.getElementById('mobileSheetBody').innerHTML = `
+        <form onsubmit="handleInquirySubmit(event)" class="space-y-2.5 text-xs">
+          <input type="text" id="clientName" required placeholder="Your Name / Brand" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/85 text-[#141518]" />
+          <input type="email" id="clientEmail" required placeholder="Email Address" class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/85 text-[#141518]" />
+          <textarea id="clientNotes" rows="3" required placeholder="Tell me about your video edit, artwork, or website..." class="w-full px-3 py-2 rounded-lg border border-black/15 bg-white/85 text-[#141518]"></textarea>
+          <button type="submit" class="w-full bg-[#141518] text-white font-semibold py-2.5 rounded-lg">Send Project Brief →</button>
+          <div id="inquiryFeedback" class="hidden text-center text-emerald-600 font-semibold text-xs pt-1">✓ Opening mail client...</div>
+        </form>
+      `;
+      document.getElementById('mobileSheetBackdrop').classList.remove('hidden');
+    }
+
+    function closeMobileSheet(event) {
+      if (event && event.target.id !== 'mobileSheetBackdrop') return;
+      document.getElementById('mobileSheetBackdrop').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 13. TOP BAR CONTROLS, KEYBOARD SHORTCUTS & LIVE IST CLOCK
+    // =========================================================================
+    function handleInquirySubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('clientName').value;
+      const email = document.getElementById('clientEmail').value;
+      const notes = document.getElementById('clientNotes').value;
+      const fb = document.getElementById('inquiryFeedback');
+      if (fb) fb.classList.remove('hidden');
+
+      const subject = encodeURIComponent(`Project Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject Brief:\n${notes}`);
+      setTimeout(() => { window.location.href = `mailto:sankalp.singh.work@gmail.com?subject=${subject}&body=${body}`; }, 450);
+    }
+
+    function cycleGrain() {
+      currentGrainIdx = (currentGrainIdx + 1) % grainStates.length;
+      const state = grainStates[currentGrainIdx];
+      document.getElementById('grainLabel').textContent = state;
+      document.body.classList.remove('grain-heavy', 'grain-off');
+      if (state === 'Heavy') document.body.classList.add('grain-heavy');
+      if (state === 'Off') document.body.classList.add('grain-off');
+    }
+
+    function cycleWallpaper() {
+      currentWallpaperIdx = (currentWallpaperIdx + 1) % wallpaperStates.length;
+      const mode = wallpaperStates[currentWallpaperIdx];
+      document.getElementById('wallpaperLabel').textContent = mode;
+
+      const layer = document.getElementById('wallpaperLayer');
+      const img = document.getElementById('wallpaperPortraitImg');
+      layer.classList.remove('mode-studio', 'mode-mist');
+
+      if (mode === 'Portrait') {
+        img.style.opacity = '1';
+      } else if (mode === 'Studio') {
+        img.style.opacity = '0';
+        layer.classList.add('mode-studio');
+      } else {
+        img.style.opacity = '0';
+        layer.classList.add('mode-mist');
+      }
+    }
+
+    function toggleGlassTheme() {
+      isDarkGlass = !isDarkGlass;
+      document.body.classList.toggle('glass-dark', isDarkGlass);
+      document.getElementById('glassThemeLabel').textContent = isDarkGlass ? 'Dark' : 'Light';
+    }
+
+    function updateISTClock() {
+      const clockEl = document.getElementById('istClock');
+      if (!clockEl) return;
+      try {
+        const now = new Date();
+        const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short' }).format(now);
+        const timeStr = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).format(now);
+        clockEl.textContent = `${weekday} ${timeStr}`;
+      } catch (e) {
+        clockEl.textContent = 'IST LIVE';
+      }
+    }
+
+    // =========================================================================
+    // 14. SPOTLIGHT SEARCH (⌘K), STICKY NOTE & RIGHT-CLICK CONTEXT MENU
+    // =========================================================================
+    function openSpotlight() {
+      const backdrop = document.getElementById('spotlightBackdrop');
+      const input = document.getElementById('spotlightInput');
+      if (!backdrop || !input) return;
+      backdrop.classList.remove('hidden');
+      input.value = '';
+      renderSpotlightResults('');
+      playOSSound('pop');
+      setTimeout(() => input.focus(), 40);
+    }
+
+    function closeSpotlight(event) {
+      if (event && event.target.id !== 'spotlightBackdrop') return;
+      const backdrop = document.getElementById('spotlightBackdrop');
+      if (backdrop && !backdrop.classList.contains('hidden')) {
+        backdrop.classList.add('hidden');
+        playOSSound('close');
+      }
+    }
+
+    function renderSpotlightResults(query) {
+      const listEl = document.getElementById('spotlightResultsList');
+      if (!listEl) return;
+      const q = (query || '').trim().toLowerCase();
+
+      const quickActions = [
+        { id: 'act-all', title: 'Browse All Selected Works', subtitle: 'Finder Grid View', badge: 'CMD', run: () => openCategoryWindow() },
+        { id: 'act-about', title: 'About Sankalp Singh & Gear', subtitle: 'Notes — About_Sankalp_Singh.txt', badge: 'NOTES', run: () => openWindow('about') },
+        { id: 'act-rates', title: 'Rates & Project Inquiry Brief', subtitle: 'Mail — 48-hr Reel Turnaround', badge: 'MAIL', run: () => openWindow('rates') },
+        { id: 'act-cat', title: 'Toggle Feed Cat Companion', subtitle: 'Make the pixel cat follow your cursor', badge: '🐟 CAT', run: () => {
+          const cb = document.getElementById('feedCatToggle');
+          if (cb) { cb.checked = !cb.checked; toggleFeedCatMode(cb.checked); }
+        }},
+        { id: 'act-cleanup', title: 'Clean Up Desktop Icons', subtitle: 'Arrange scattered icons into a neat grid', badge: 'DESKTOP', run: () => arrangeIconsNeatly() }
+      ];
+
+      const projectMatches = portfolioItems
+        .filter(item => !q ||
+          item.label.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          (item.client && item.client.toLowerCase().includes(q)) ||
+          (item.category && item.category.toLowerCase().includes(q))
+        )
+        .map(item => ({
+          id: `sp-${item.id}`,
+          title: item.title,
+          subtitle: `${item.label} • ${item.client}`,
+          badge: item.media_type === 'video' ? '▶ VIDEO' : '🖼️ ART',
+          run: () => openProjectWindow(item.id)
+        }));
+
+      const actionMatches = quickActions.filter(act => !q ||
+        act.title.toLowerCase().includes(q) ||
+        act.subtitle.toLowerCase().includes(q)
+      );
+
+      currentSpotlightItems = [...projectMatches, ...actionMatches].slice(0, 8);
+      spotlightSelectedIndex = 0;
+
+      if (currentSpotlightItems.length === 0) {
+        listEl.innerHTML = `<div class="py-6 text-center text-xs opacity-60">No matching projects or commands for "${escapeHTML(query)}"</div>`;
+        return;
+      }
+
+      listEl.innerHTML = currentSpotlightItems.map((entry, idx) => `
+        <button
+          type="button"
+          onclick="executeSpotlightItem(${idx})"
+          onmouseenter="highlightSpotlightIndex(${idx})"
+          class="spotlight-row w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg text-left transition ${idx === 0 ? 'bg-[#2563EB] text-white' : 'hover:bg-black/5'}"
+        >
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">${escapeHTML(entry.title)}</div>
+            <div class="text-[10px] opacity-75 truncate">${escapeHTML(entry.subtitle)}</div>
+          </div>
+          <span class="font-mono-code text-[9px] font-bold px-1.5 py-0.5 rounded ${idx === 0 ? 'bg-white/20 text-white' : 'bg-black/10 opacity-75'} shrink-0">
+            ${escapeHTML(entry.badge)}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function highlightSpotlightIndex(idx) {
+      spotlightSelectedIndex = idx;
+      const rows = document.querySelectorAll('.spotlight-row');
+      rows.forEach((row, i) => {
+        if (i === idx) {
+          row.classList.add('bg-[#2563EB]', 'text-white');
+        } else {
+          row.classList.remove('bg-[#2563EB]', 'text-white');
+        }
+      });
+    }
+
+    function handleSpotlightKeydown(e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (currentSpotlightItems.length > 0) {
+          highlightSpotlightIndex((spotlightSelectedIndex + 1) % currentSpotlightItems.length);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (currentSpotlightItems.length > 0) {
+          highlightSpotlightIndex((spotlightSelectedIndex - 1 + currentSpotlightItems.length) % currentSpotlightItems.length);
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        executeSpotlightItem(spotlightSelectedIndex);
+      }
+    }
+
+    function executeSpotlightItem(idx) {
+      const entry = currentSpotlightItems[idx];
+      closeSpotlight();
+      if (entry && typeof entry.run === 'function') {
+        entry.run();
+      }
+    }
+
+    function handleDesktopContextMenu(event) {
+      if (event.target.closest('.os-window') || event.target.closest('.desktop-icon')) return;
+      event.preventDefault();
+      const menu = document.getElementById('desktopContextMenu');
+      if (!menu) return;
+      const menuW = 215;
+      const menuH = 225;
+      const left = Math.min(window.innerWidth - menuW - 10, event.clientX);
+      const top = Math.min(window.innerHeight - menuH - 10, event.clientY);
+      menu.style.left = `${Math.max(8, left)}px`;
+      menu.style.top = `${Math.max(32, top)}px`;
+      menu.classList.remove('hidden');
+      playOSSound('click');
+    }
+
+    function hideContextMenu() {
+      const menu = document.getElementById('desktopContextMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function copyPortfolioUrl() {
+      const url = window.location.href;
+      const temp = document.createElement('input');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+      playOSSound('pop');
+      showToast('🔗 Portfolio link copied to clipboard');
+    }
+
+    function toggleStickyNoteVisibility(show) {
+      const note = document.getElementById('desktopStickyNote');
+      if (!note) return;
+      if (show) note.classList.remove('hidden');
+      else note.classList.add('hidden');
+      saveStickyNoteState();
+    }
+
+    function startStickyDrag(event) {
+      if (event.target.closest('button')) return;
+      event.preventDefault();
+      const note = document.getElementById('desktopStickyNote');
+      if (!note) return;
+      note.classList.add('dragging-sticky');
+      const rect = note.getBoundingClientRect();
+      const startX = event.clientX;
+      const startY = event.clientY;
+      const origLeft = rect.left;
+      const origTop = rect.top;
+
+      note.style.right = 'auto';
+      note.style.left = `${origLeft}px`;
+      note.style.top = `${origTop}px`;
+
+      const onMove = (me) => {
+        const nextLeft = Math.max(8, Math.min(window.innerWidth - rect.width - 8, origLeft + (me.clientX - startX)));
+        const nextTop = Math.max(32, Math.min(window.innerHeight - rect.height - 64, origTop + (me.clientY - startY)));
+        note.style.left = `${nextLeft}px`;
+        note.style.top = `${nextTop}px`;
+      };
+
+      const onUp = () => {
+        note.classList.remove('dragging-sticky');
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    }
+
+    // =========================================================================
+    // 15. PIXELATED DESKTOP CAT COMPANION (WANDER, EVADE CURSOR & FEED FOLLOW)
+    // =========================================================================
+    let isFeedCatEnabled = false;
+    let catX = 240;
+    let catY = 320;
+    let catTargetX = 480;
+    let catTargetY = 360;
+    let mousePosX = -9999;
+    let mousePosY = -9999;
+    let catEmoteTimeout = null;
+
+    function showCatEmote(text, duration = 1100) {
+      const emoteEl = document.getElementById('catEmote');
+      if (!emoteEl) return;
+      emoteEl.textContent = text;
+      emoteEl.classList.add('visible');
+      clearTimeout(catEmoteTimeout);
+      catEmoteTimeout = setTimeout(() => emoteEl.classList.remove('visible'), duration);
+    }
+
+    function toggleFeedCatMode(enabled) {
+      isFeedCatEnabled = Boolean(enabled);
+      const catEl = document.getElementById('pixelCat');
+      if (!catEl) return;
+
+      if (isFeedCatEnabled) {
+        showCatEmote('♥ 🐟', 1800);
+        playOSSound('meow');
+        showToast('🐟 Feed Cat ON — Cat is now following your cursor!');
+      } else {
+        pickNewCatWanderTarget();
+        showCatEmote('~', 900);
+        showToast('🐾 Feed Cat OFF — Cat is wandering freely');
+      }
+    }
+
+    function pickNewCatWanderTarget() {
+      const minX = 40;
+      const maxX = Math.max(120, window.innerWidth - 76);
+      const minY = 56;
+      const maxY = Math.max(160, window.innerHeight - 108);
+      catTargetX = minX + Math.random() * (maxX - minX);
+      catTargetY = minY + Math.random() * (maxY - minY);
+    }
+
+    function initPixelCat() {
+      const catEl = document.getElementById('pixelCat');
+      if (!catEl) return;
+
+      catX = Math.min(window.innerWidth - 100, Math.max(80, window.innerWidth * 0.28));
+      catY = Math.min(window.innerHeight - 130, Math.max(120, window.innerHeight * 0.62));
+      pickNewCatWanderTarget();
+
+      window.addEventListener('mousemove', (e) => {
+        mousePosX = e.clientX;
+        mousePosY = e.clientY;
+      });
+
+      catEl.addEventListener('mouseenter', () => {
+        if (!isFeedCatEnabled) {
+          const fleeAngle = Math.atan2(catY - mousePosY, catX - mousePosX) + (Math.random() - 0.5) * 0.8;
+          const fleeDist = 190 + Math.random() * 90;
+          catTargetX = Math.max(40, Math.min(window.innerWidth - 76, catX + Math.cos(fleeAngle) * fleeDist));
+          catTargetY = Math.max(56, Math.min(window.innerHeight - 108, catY + Math.sin(fleeAngle) * fleeDist));
+          showCatEmote('!?', 900);
+        }
+      });
+
+      catEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playOSSound('meow');
+        showCatEmote(isFeedCatEnabled ? 'purr ♥' : 'meow!', 1000);
+      });
+
+      function stepCatAnimation() {
+        const minX = 36;
+        const maxX = Math.max(100, window.innerWidth - 72);
+        const minY = 52;
+        const maxY = Math.max(140, window.innerHeight - 104);
+
+        const catCenterX = catX + 18;
+        const catCenterY = catY + 18;
+        const distToMouse = Math.hypot(mousePosX - catCenterX, mousePosY - catCenterY);
+
+        let speed = 1.15;
+        let isRunning = false;
+        let isIdle = false;
+
+        if (isFeedCatEnabled) {
+          if (mousePosX > 0 && mousePosY > 0) {
+            const desiredX = Math.max(minX, Math.min(maxX, mousePosX - 24));
+            const desiredY = Math.max(minY, Math.min(maxY, mousePosY - 12));
+            const distToCursorTarget = Math.hypot(desiredX - catX, desiredY - catY);
+
+            if (distToCursorTarget > 28) {
+              catTargetX = desiredX;
+              catTargetY = desiredY;
+              speed = distToCursorTarget > 180 ? 3.4 : 2.1;
+              isRunning = distToCursorTarget > 180;
+            } else {
+              isIdle = true;
+            }
+          }
+        } else {
+          if (distToMouse < 115) {
+            const awayAngle = Math.atan2(catCenterY - mousePosY, catCenterX - mousePosX);
+            catTargetX = Math.max(minX, Math.min(maxX, catX + Math.cos(awayAngle) * 160));
+            catTargetY = Math.max(minY, Math.min(maxY, catY + Math.sin(awayAngle) * 160));
+            speed = 3.8;
+            isRunning = true;
+            showCatEmote('!', 600);
+          } else {
+            const distToWander = Math.hypot(catTargetX - catX, catTargetY - catY);
+            if (distToWander < 14) {
+              if (Math.random() < 0.025) pickNewCatWanderTarget();
+              isIdle = true;
+            }
+          }
+        }
+
+        if (!isIdle) {
+          const dx = catTargetX - catX;
+          const dy = catTargetY - catY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 1) {
+            catX += (dx / dist) * Math.min(speed, dist);
+            catY += (dy / dist) * Math.min(speed, dist);
+            if (Math.abs(dx) > 0.4) {
+              catEl.style.setProperty('--cat-dir', dx >= 0 ? '1' : '-1');
+            }
+          }
+        }
+
+        catEl.classList.remove('cat-walking', 'cat-running', 'cat-idle');
+        if (isIdle) catEl.classList.add('cat-idle');
+        else if (isRunning) catEl.classList.add('cat-running');
+        else catEl.classList.add('cat-walking');
+
+        catEl.style.left = `${catX}px`;
+        catEl.style.top = `${catY}px`;
+
+        requestAnimationFrame(stepCatAnimation);
+      }
+
+      requestAnimationFrame(stepCatAnimation);
+    }
+
+    // Clamp open windows inside viewport on browser resize
+    window.addEventListener('resize', () => {
+      Object.values(openWindowsMap).forEach(win => {
+        if (win.classList.contains('maximized')) return;
+        const rect = win.getBoundingClientRect();
+        const clampedLeft = Math.max(8, Math.min(Math.max(8, window.innerWidth - rect.width - 8), rect.left));
+        const clampedTop = Math.max(30, Math.min(Math.max(30, window.innerHeight - 60), rect.top));
+        win.style.left = `${clampedLeft}px`;
+        win.style.top = `${clampedTop}px`;
+      });
+    });
+
+    // Boot OS
+    window.addEventListener('DOMContentLoaded', () => {
+      updateISTClock();
+      setInterval(updateISTClock, 15000);
+      loadPortfolioData();
+      initPixelCat();
+      initCloudinaryDropZone();
+    });
+  </script>
+</body>
+</html>
